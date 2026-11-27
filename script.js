@@ -333,3 +333,28 @@ if (document.fonts) {
   document.documentElement.classList.add('font-fallback');
 }
 
+
+// Un solo strappo quando il tagliando inferiore entra nella lettura scorrendo in basso.
+const lowerDirectionTicket = document.querySelector('.directions .direction:last-child');
+if (lowerDirectionTicket) {
+  const mobileTicket = window.matchMedia('(max-width: 720px)');
+  const ticketMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticketLastY = window.scrollY;
+  let ticketFrame = false;
+  function watchTicketScroll() {
+    const nextY = window.scrollY;
+    const scrollingDown = nextY > ticketLastY;
+    ticketLastY = nextY;
+    if (ticketFrame || !scrollingDown || !mobileTicket.matches || ticketMotion.matches) return;
+    ticketFrame = true;
+    requestAnimationFrame(() => {
+      ticketFrame = false;
+      const position = lowerDirectionTicket.getBoundingClientRect();
+      if (position.top < window.innerHeight * .72 && position.bottom > 90) {
+        lowerDirectionTicket.classList.add('is-detached');
+        window.removeEventListener('scroll', watchTicketScroll);
+      }
+    });
+  }
+  window.addEventListener('scroll', watchTicketScroll, {passive:true});
+}

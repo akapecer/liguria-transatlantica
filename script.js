@@ -334,27 +334,40 @@ if (document.fonts) {
 }
 
 
-// Un solo strappo quando il tagliando inferiore entra nella lettura scorrendo in basso.
+// Distacco reversibile, legato direttamente alla posizione dello scroll.
 const lowerDirectionTicket = document.querySelector('.directions .direction:last-child');
 if (lowerDirectionTicket) {
+  const ticketContainer = lowerDirectionTicket.closest('.directions');
   const mobileTicket = window.matchMedia('(max-width: 720px)');
   const ticketMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let ticketLastY = window.scrollY;
   let ticketFrame = false;
-  function watchTicketScroll() {
-    const nextY = window.scrollY;
-    const scrollingDown = nextY > ticketLastY;
-    ticketLastY = nextY;
-    if (ticketFrame || !scrollingDown || !mobileTicket.matches || ticketMotion.matches) return;
-    ticketFrame = true;
-    requestAnimationFrame(() => {
-      ticketFrame = false;
-      const position = lowerDirectionTicket.getBoundingClientRect();
-      if (position.top < window.innerHeight * .72 && position.bottom > 90) {
-        lowerDirectionTicket.classList.add('is-detached');
-        window.removeEventListener('scroll', watchTicketScroll);
-      }
-    });
+  function updateTicketPosition() {
+    ticketFrame = false;
+    let progress = 0;
+    if (!ticketMotion.matches) {
+      // Misura la cucitura nel layout originale, senza includere la rotazione.
+      const seamY = ticketContainer.getBoundingClientRect().top + lowerDirectionTicket.offsetTop;
+      const fraction = Math.max(0, Math.min(1, (window.innerHeight * .82 - seamY) / (window.innerHeight * .5)));
+      progress = fraction * fraction * (3 - 2 * fraction);
+    }
+    const mobile = mobileTicket.matches;
+    lowerDirectionTicket.style.setProperty('--ticket-x', `${(mobile ? -4 : 14) * progress}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-y', `${(mobile ? 26 : 4) * progress}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-angle', `${(mobile ? -2 : .45) * progress}deg`);
+    lowerDirectionTicket.style.setProperty('--ticket-shadow', `${5 * progress}px ${10 * progress}px ${14 * progress}px rgba(32,47,66,${.16 * progress})`);
   }
-  window.addEventListener('scroll', watchTicketScroll, {passive:true});
+  function scheduleTicketPosition() {
+    if (!ticketFrame) {
+      ticketFrame = true;
+      requestAnimationFrame(updateTicketPosition);
+    }
+  }
+  window.addEventListener('scroll', scheduleTicketPosition, {passive:true});
+  window.addEventListener('resize', scheduleTicketPosition);
+  window.addEventListener('load', scheduleTicketPosition);
+  mobileTicket.addEventListener('change', scheduleTicketPosition);
+  ticketMotion.addEventListener('change', scheduleTicketPosition);
+  if (document.fonts) document.fonts.ready.then(scheduleTicketPosition);
+  updateTicketPosition();
 }
+

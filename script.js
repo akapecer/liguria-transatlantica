@@ -371,3 +371,14 @@ if (lowerDirectionTicket) {
   updateTicketPosition();
 }
 
+
+// Su mobile le icone si muovono da sole soltanto quando sono visibili.
+const mobileFormatSymbols = document.querySelectorAll('.format-symbol');
+if ('IntersectionObserver' in window) {
+  const mobileFormatObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('is-mobile-visible', entry.isIntersecting));
+  }, {threshold: .3});
+  mobileFormatSymbols.forEach(symbol => mobileFormatObserver.observe(symbol));
+} else {
+  mobileFormatSymbols.forEach(symbol => symbol.classList.add('is-mobile-visible'));
+}

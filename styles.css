@@ -1070,3 +1070,36 @@ html { scroll-padding-top: 115px; }
     animation: none;
   }
 }
+
+/* Mobile: movimenti automatici lenti, limitati ai simboli visibili. */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .format-symbol, .pillar:hover .format-symbol { animation-play-state: paused; }
+  .pillar .format-symbol.is-mobile-visible { animation-play-state: running; }
+  .format-symbol[data-motion="record"] { animation-name: mobile-format-record; animation-duration: 9s; }
+  .format-symbol[data-motion="rhythm"] { animation-name: mobile-format-rhythm; animation-duration: 10s; }
+  .format-symbol[data-motion="propeller"] { animation-name: format-propeller; animation-duration: 24s; }
+  .format-symbol[data-motion="wave"] { animation-name: mobile-format-wave; animation-duration: 9s; }
+  .format-symbol[data-motion="open"] { animation-name: mobile-format-open; animation-duration: 12s; }
+  .format-symbol[data-motion="connect"] { animation-name: mobile-format-connect; animation-duration: 11s; }
+  @keyframes mobile-format-record {
+    0%, 100% { transform: perspective(280px) rotateY(-10deg); }
+    50% { transform: perspective(280px) rotateY(10deg); }
+  }
+  @keyframes mobile-format-rhythm {
+    0%, 70%, 100% { transform: skewX(0) translateY(0); }
+    35% { transform: skewX(-3deg) translateY(-2px); }
+  }
+  @keyframes mobile-format-wave {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-2px) rotate(5deg); }
+  }
+  @keyframes mobile-format-open {
+    0%, 100% { transform: rotate(-6deg) scale(.98); }
+    50% { transform: rotate(6deg) scale(1.02); }
+  }
+  @keyframes mobile-format-connect {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(.94); }
+  }
+}
+

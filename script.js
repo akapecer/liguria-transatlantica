@@ -20,7 +20,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('.topbar')) closeMenu();
 });
-window.matchMedia('(min-width: 721px)').addEventListener('change', event => {
+window.matchMedia('(min-width: 981px)').addEventListener('change', event => {
   if (event.matches) closeMenu();
 });
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -82,7 +82,7 @@ if (timeline) {
   controls.setAttribute('aria-label', 'Esplora le annualità del progetto');
   const hint = document.createElement('p');
   hint.className = 'timeline-hint';
-  hint.textContent = 'Seleziona un anno per esplorare il percorso';
+  hint.textContent = 'Il nostro itinerario. Scegli una tappa.';
   const tabs = panels.map((panel, index) => {
     const year = panel.querySelector('b').textContent;
     const button = document.createElement('button');
@@ -97,6 +97,23 @@ if (timeline) {
     panel.setAttribute('aria-labelledby', button.id);
     panel.tabIndex = 0;
     panel.classList.remove('reveal');
+    const journeyPhotos = [
+      ['fronte_bossa.svg', 'Bossa Figgeu: la ricerca discografica da cui nasce il progetto'],
+      ['assets/photos/live-villa-bombrini-2023.jpg', 'Weekender 2023 a Villa Bombrini'],
+      ['assets/extracted/03_1f342738.jpeg', 'Festival sulla costa ligure'],
+      ['assets/photos/live-festival-2025.jpg', 'Il palco del Festival 2025'],
+      ['assets/extracted/17_05804f27.jpeg', 'La cultura abita gli spazi pubblici della città']
+    ];
+    const copy = document.createElement('div');
+    copy.className = 'journey-copy';
+    copy.append(panel.querySelector('h3'), panel.querySelector('p'));
+    const photo = document.createElement('img');
+    photo.className = 'journey-photo';
+    photo.src = journeyPhotos[index][0];
+    photo.alt = journeyPhotos[index][1];
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
+    panel.append(copy, photo);
     button.addEventListener('click', () => selectYear(index));
     button.addEventListener('keydown', event => {
       let next;
@@ -156,7 +173,7 @@ document.querySelectorAll('.timeline .year').forEach(panel => {
   link.className = 'timeline-film-link';
   link.href = `#film-${year}`;
   link.textContent = `Guarda l’aftermovie ${year}`;
-  panel.append(link);
+  (panel.querySelector('.journey-copy') || panel).append(link);
 });
 
 
@@ -176,4 +193,125 @@ if (heroVideo) {
   motionPreference.addEventListener('change', syncHeroPlayback);
   document.addEventListener('visibilitychange', syncHeroPlayback);
   syncHeroPlayback();
+}
+
+
+
+
+// Evidenzia la sezione corrente durante lo scorrimento, nell'ordine reale della pagina.
+const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
+const navigationTargets = sectionLinks.map(link => ({link, section: document.querySelector(link.getAttribute('href'))})).filter(item => item.section);
+let navigationFramePending = false;
+function updateCurrentSection() {
+  navigationFramePending = false;
+  const cutoff = document.querySelector('.topbar').getBoundingClientRect().bottom + 80;
+  const ordered = navigationTargets.slice().sort((a,b) => a.section.offsetTop - b.section.offsetTop);
+  let active = null;
+  ordered.forEach(item => { if (item.section.getBoundingClientRect().top <= cutoff) active = item.link; });
+  sectionLinks.forEach(link => {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleNavigationUpdate() {
+  if (!navigationFramePending) {
+    navigationFramePending = true;
+    requestAnimationFrame(updateCurrentSection);
+  }
+}
+window.addEventListener('scroll', scheduleNavigationUpdate, {passive:true});
+window.addEventListener('resize', scheduleNavigationUpdate);
+window.addEventListener('load', scheduleNavigationUpdate);
+updateCurrentSection();
+
+
+
+const photoHand = document.querySelector('.moments-fan');
+if (photoHand) {
+  const cards = Array.from(photoHand.querySelectorAll('.moment-card'));
+  const dealer = document.querySelector('.deal-button');
+  const status = document.querySelector('.deal-status');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hands = [
+    [
+      ['riviera-sorrisi-2025','Sorrisi e incontri al festival sulla Riviera nel 2025','Incontri che diventano ricordi.'],
+      ['riviera-vinile-2025','Un disco in vinile sul giradischi al festival','La ricerca, sempre sul piatto.'],
+      ['riviera-dance-2025','Il pubblico balla al sole durante il festival','Il nostro posto al sole.'],
+      ['live-villa-bombrini-2023','Il pubblico di Villa Bombrini visto dalla console nel 2023','Una città che si incontra.'],
+      ['certosa-persone-2023','Sorrisi e musica al mercato di Certosa nel 2023','La musica abita il quartiere.']
+    ],
+    [
+      ['live-festival-2025','Un artista sul palco davanti al pubblico nel 2025','Le mani al cielo.'],
+      ['festival-notte-2023','Luci blu sul palco del Weekender 2023','Quando arriva la notte.'],
+      ['certosa-console-2023','La console tra i banchi del mercato a Certosa nel 2023','Nuovi suoni, luoghi quotidiani.'],
+      ['riviera-mare-2025','Un partecipante risale dal mare al festival nel 2025','Tra un bagno e un disco.'],
+      ['riviera-relax-2025','Una pausa sulle sdraio vicino al mare nel 2025','Il tempo di stare bene.']
+    ]
+  ];
+  let currentHand = 0;
+  let dealing = false;
+  function selectMoment(selected) {
+    cards.forEach(card => {
+      const active = card === selected;
+      card.classList.toggle('is-active', active);
+      card.querySelector('button').setAttribute('aria-pressed', String(active));
+    });
+  }
+  cards.forEach(card => card.querySelector('button').addEventListener('click', () => {
+    if (!dealing) selectMoment(card.classList.contains('is-active') ? null : card);
+  }));
+  photoHand.addEventListener('keydown', event => {
+    if (event.key === 'Escape') selectMoment(null);
+  });
+  document.addEventListener('click', event => {
+    if (!photoHand.contains(event.target)) selectMoment(null);
+  });
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  dealer.addEventListener('click', async () => {
+    if (dealing) return;
+    dealing = true;
+    dealer.disabled = true;
+    photoHand.setAttribute('aria-busy', 'true');
+    const next = (currentHand + 1) % hands.length;
+    try {
+      // Carica la nuova mano prima di sostituire le immagini già visibili.
+      await Promise.all(hands[next].map(async photo => {
+        const image = new Image();
+        image.src = `assets/photos/${photo[0]}.jpg`;
+        await image.decode();
+      }));
+      selectMoment(null);
+      photoHand.classList.add('is-dealing');
+      if (!motion.matches) await delay(420);
+      cards.forEach((card, index) => {
+        const [file, alt, caption] = hands[next][index];
+        const image = card.querySelector('.photo-card-front img');
+        image.src = `assets/photos/${file}.jpg`;
+        image.alt = alt;
+        card.querySelector('.moment-caption').textContent = caption;
+        card.querySelector('button').setAttribute('aria-label', `Metti in primo piano: ${caption}`);
+      });
+      await Promise.all(cards.map(card => card.querySelector('.photo-card-front img').decode()));
+      photoHand.classList.remove('is-dealing');
+      if (!motion.matches) await delay(420);
+      currentHand = next;
+      status.textContent = `Mano ${currentHand + 1} di ${hands.length}`;
+    } catch {
+      status.textContent = 'Foto non disponibili. Riprova a distribuire.';
+    } finally {
+      photoHand.classList.remove('is-dealing');
+      photoHand.removeAttribute('aria-busy');
+      dealing = false;
+      dealer.disabled = false;
+    }
+  });
+}
+
+// Montecatini resta un font locale finché non è disponibile la licenza web.
+if (document.fonts) {
+  document.fonts.load('16px "Montecatini Pro"').then(faces => {
+    document.documentElement.classList.toggle('font-fallback', faces.length === 0);
+  }).catch(() => document.documentElement.classList.add('font-fallback'));
+} else {
+  document.documentElement.classList.add('font-fallback');
 }

@@ -1,0 +1,108 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="1365.25 722.3125 291.0417 291.0417" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient xlink:href="#linearGradient2881" id="linearGradient3566" gradientUnits="userSpaceOnUse" gradientTransform="matrix(4.9821678,0,0,4.9271323,7842.1674,-12082.992)" x1="-1253.5153" y1="2605.1216" x2="-1242.2498" y2="2605.1216" />
+    <radialGradient xlink:href="#linearGradient2887" id="radialGradient2441-5-2-5-1-6" cx="-1259.0963" cy="2622.0269" fx="-1259.0963" fy="2622.0269" r="5.6327796" gradientUnits="userSpaceOnUse" gradientTransform="matrix(4.9236498,0,0,4.9236498,7824.2151,-11956.286)" />
+    <linearGradient xlink:href="#linearGradient86" id="linearGradient3567" gradientUnits="userSpaceOnUse" gradientTransform="matrix(4.9665165,0,0,4.9665165,7762.0309,-12186.099)" x1="-1275.9429" y1="2605.1223" x2="-1264.7177" y2="2605.1223" />
+    <linearGradient xlink:href="#linearGradient86" id="linearGradient3568" gradientUnits="userSpaceOnUse" gradientTransform="matrix(4.9665165,0,0,4.9665165,7762.0309,-12186.099)" x1="-1275.9429" y1="2605.1223" x2="-1264.7177" y2="2605.1223" />
+    <clipPath clipPathUnits="userSpaceOnUse" id="clipPath2422-0-0-4-26-6">
+      <path style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill" d="m -1242.2497,2633.2243 v 11.3171 h -5.6069 v -11.3171 z" id="path2423-5-2-8-8-6" />
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="clipPath2422-5-7-9-2-9-1">
+      <path style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill" d="m -1242.2497,2633.2243 v 11.3171 h -5.6069 v -11.3171 z" id="path2423-8-4-0-16-2-4" />
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="clipPath127-8-9-4">
+      <rect style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke markers fill" id="rect128-3-5-6" width="55.397133" height="55.397133" x="2227.1509" y="782.1745" d="m 2227.1509,782.1745 h 55.3971 v 55.39713 h -55.3971 z" />
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="clipPath85-2-8-6">
+      <rect style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:7.99999;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" id="rect85-0-8-8" width="55.707275" height="55.293804" x="3143.0801" y="896.68805" />
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="clipPath106-7-0-2">
+      <rect style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:6.76664;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" id="rect107-0-1-5" width="47.03146" height="47.468521" x="1830.7423" y="900.94147" />
+    </clipPath>
+    <linearGradient xlink:href="#linearGradient86" id="linearGradient120-0-2-1" x1="3191.2979" y1="905.49121" x2="3150.5696" y2="943.47107" gradientUnits="userSpaceOnUse" />
+    <linearGradient xlink:href="#linearGradient86" id="linearGradient3569" gradientUnits="userSpaceOnUse" x1="3192.2634" y1="906.58331" x2="3149.604" y2="942.37897" />
+    <linearGradient xlink:href="#linearGradient86" id="linearGradient3570" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.0007032,0,0,1.0007032,3249.8805,56.709347)" x1="1696.7599" y1="789.35278" x2="1673.076" y2="830.37439" />
+    <linearGradient id="linearGradient2881">
+      <stop style="stop-color:#fff9e0;stop-opacity:1;" offset="0" id="stop2880" />
+      <stop style="stop-color:#ff7155;stop-opacity:1;" offset="0.83013071" id="stop2881" />
+    </linearGradient>
+    <linearGradient id="linearGradient2887">
+      <stop style="stop-color:#fff9e0;stop-opacity:1;" offset="0.14805198" id="stop2886" />
+      <stop style="stop-color:#ff7155;stop-opacity:1;" offset="1" id="stop2887" />
+    </linearGradient>
+    <linearGradient id="linearGradient86">
+      <stop style="stop-color:#fff9e0;stop-opacity:1;" offset="0.05714285" id="stop86" />
+      <stop style="stop-color:#ff7155;stop-opacity:1;" offset="0.49220777" id="stop85" />
+    </linearGradient>
+  </defs>
+  <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:8.02735;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 1424.1197,725.09452 -22.8152,28.20802 22.7402,27.25149 h -55.5121 v -55.43919 z" id="path86-6" />
+  <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:19.7399;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m 1539.8368,953.39175 v 55.85015 h 55.5952 z" id="path2421-9-7-8-3-0" />
+  <path d="m 1624.9559,782.21585 c -15.2976,0 -27.6136,12.31547 -27.6136,27.6132 0,15.29773 12.3159,27.61363 27.6136,27.61363 15.2982,0 27.6135,-12.3159 27.6135,-27.61363 0,-15.29773 -12.3153,-27.6132 -27.6135,-27.6132 z m 0,18.64593 c 4.9684,0 8.9676,3.99919 8.9676,8.96727 0,4.96793 -3.9992,8.96756 -8.9676,8.96756 -4.968,0 -8.9675,-3.99963 -8.9675,-8.96756 0,-4.96808 3.9995,-8.96727 8.9675,-8.96727 z" style="fill:#ff7155;fill-rule:evenodd;stroke-width:19.6996;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="path87-4-3-0" />
+  <path id="rect2420-1-8-1-3-92-7-2" style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:19.7778;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m 1453.0461,896.80635 c -15.3582,0 -27.7231,12.3645 -27.7231,27.723 0,15.3585 12.3649,27.7231 27.7231,27.7231 15.3592,0 27.7232,-12.3646 27.7232,-27.7231 0,-15.3585 -12.364,-27.723 -27.7232,-27.723 z" />
+  <g id="g2428-1-4-6-0-4" transform="matrix(4.993096,0,0,4.9436864,7794.4373,-12121.123)" style="fill:#ff7155;fill-opacity:1">
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:3.78735;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1287.0615,2633.2244 v 3.1994 h 11.1186 v -3.1994 z" id="path2424-5-4-2-9-3-5-5-9-3" />
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:3.78735;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1287.0615,2641.2552 v 3.1994 h 11.1186 v -3.1994 z" id="path2424-6-1-1-1-2-5-7-7-5-3" />
+  </g>
+  <g id="g2898-0-7-5-6" transform="matrix(0.83588013,0,0,0.82497936,2049.2669,-1955.5548)">
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:22.659;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -540.80832,3387.7249 v 19.1414 h 66.52054 v -19.1414 z" id="path2424-5-4-2-9-3-4-2-45-8-2" />
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:22.659;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -540.80832,3435.8986 v 19.1414 h 66.52054 v -19.1414 z" id="path2424-6-9-5-7-5-8-6-0-7-79-3-8" />
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:15.4003;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -540.7235,3416.9614 v 8.842 h 66.52054 v -8.842 z" id="path2424-6-9-5-7-5-8-6-0-7-5-8-7-2" />
+  </g>
+  <g id="g105-3-8-3" transform="matrix(0.41900808,0,0,0.41900808,791.62032,420.75538)">
+    <rect style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:33.4131;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2424-9-7-0-3-4" width="132.54482" height="66.812393" x="1512.2827" y="1272.5231" rx="0" ry="0" />
+    <rect style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke-width:47.2763;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2424-9-7-28-2-79-3" width="132.54482" height="133.75505" x="1512.2827" y="1272.5231" rx="0" ry="0" />
+  </g>
+  <rect style="fill:url(#linearGradient3566);fill-rule:evenodd;stroke-width:19.8183;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2424-5-5-0-2-3-4" width="56.126915" height="55.506897" x="1596.9451" y="725.02875" rx="0" ry="0" />
+  <rect style="fill:url(#radialGradient2441-5-2-5-1-6);fill-rule:evenodd;stroke-width:19.6948;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2424-3-9-20-3-91-3" width="55.467667" height="55.467667" x="1597.1338" y="953.4436" rx="0" ry="0" />
+  <g id="g2425-8-0-6-8-6" transform="matrix(4.9333201,0,0,4.9333201,7722.1071,-12093.809)" style="fill:#ff7155;fill-opacity:1">
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1259.3546,2638.6245 v -5.3745 h -5.3745 a 5.3745,5.3745 45 0 0 5.3745,5.3745 z" id="path2425-8-8-7-2-8" transform="matrix(1.042376,0,0,1.042376,53.594175,-111.58669)" />
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1259.3546,2638.6245 v -5.3745 h -5.3745 a 5.3745,5.3745 45 0 0 5.3745,5.3745 z" id="path2425-0-3-6-1-8-4" transform="matrix(1.042376,0,0,-1.042376,53.594175,5389.2912)" />
+    <rect style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2425-9-4-5-0-7" width="5.0126386" height="11.2302" x="-1258.5278" y="2633.2244" />
+  </g>
+  <rect style="fill:url(#linearGradient3567);fill-rule:evenodd;stroke-width:19.8661;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2435-2-7-5-1-3" width="55.750633" height="26.224934" x="1425.0394" y="754.03033" />
+  <rect style="fill:url(#linearGradient3568);fill-rule:evenodd;stroke-width:19.8661;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" id="rect2435-5-8-3-4-8-9" width="55.750633" height="26.224934" x="1425.0394" y="724.31006" />
+  <g id="g2453-3-3-0-4-8" transform="matrix(4.935008,0,0,4.935008,7310.3866,-11742.272)">
+    <path id="rect2420-9-1-2-8-0" clip-path="url(#clipPath2422-0-0-4-26-6)" style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1247.8565,2633.2243 c 3.1062,0 5.6069,2.5007 5.6069,5.6069 0,3.1062 -2.5007,5.6069 -5.6069,5.6069 -3.1063,0 -5.6069,-2.5007 -5.6069,-5.6069 0,-3.1062 2.5006,-5.6069 5.6069,-5.6069 z" transform="matrix(-1,0,0,1,-2411.4732,-72.1186)" />
+    <path style="fill:none;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1158.0098,2561.1057 h -11.2137 v 11.3171 h 11.2137 v -11.3171" id="path2453-2-5-6-6-0" />
+  </g>
+  <g id="g2454-7-8-0-0-8" transform="matrix(0,-4.9480056,4.9480056,0,-11232.653,-4947.7629)">
+    <path id="rect2420-6-2-3-61-9-8" clip-path="url(#clipPath2422-5-7-9-2-9-1)" style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1242.2499,2638.8313 c 0,3.1062 -2.5007,5.6069 -5.6069,5.6069 -3.1062,0 -5.6069,-2.5007 -5.6069,-5.6069 0,-3.1062 2.5007,-5.6069 5.6069,-5.6069 3.1062,0 5.6069,2.5007 5.6069,5.6069 z" transform="matrix(0,-1,-1,0,1475.2146,1310.0038)" />
+    <path style="fill:none;fill-rule:evenodd;stroke-width:4;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:0;paint-order:markers stroke fill" d="m -1158.0098,2546.5433 h -11.2137 v 11.3171 h 11.2137 v -11.3171" id="path2453-3-1-0-11-3-0" />
+  </g>
+  <path d="m 2288.7761,838.50839 c 0.089,-0.14187 -1.844,-8.49966 -4.2941,-18.57181 -2.4499,-10.07216 -4.5748,-18.92872 -4.7215,-19.68149 -0.1463,-0.75263 -0.4441,-1.94026 -0.6605,-2.6391 a 2.0858316,2.0858316 30.883629 0 0 -2.1246,-1.27072 l -6.2799,0 h -7.0873 a 0.67348556,0.67348556 126.08378 0 0 -0.6411,0.87973 l 0,0 c 0.4098,1.27307 1.9251,7.39771 6.3123,25.51191 l 3.8825,16.03036 h 7.7267 c 4.2497,0 7.7989,-0.11672 7.8875,-0.25888 z m -24.2472,0.0975 4.7244,-0.22965 -1.5266,-6.25572 c -0.8398,-3.44079 -2.991,-12.23795 -4.7807,-19.54934 -1.7895,-7.31144 -3.8138,-15.7127 -4.4979,-18.66951 l -0.6043,-2.61078 c -0.3534,-1.52729 -1.9107,-2.74357 -3.4781,-2.71723 -5.4616,0.0918 -7.6498,0.12324 -10.2876,0.17957 -1.5673,0.0335 -2.5704,1.30808 -2.1971,2.83037 0.2166,0.8834 0.4737,1.91578 0.7477,3.00226 0.7593,3.01058 2.4163,9.78441 3.6823,15.05288 4.3098,17.93537 6.9334,28.56373 7.0857,28.70471 0.3505,0.3248 6.7471,0.47554 11.1322,0.26244 z m -18.6807,0.0857 c 3.2173,-0.13152 3.6141,-0.22653 3.4296,-0.81836 -0.538,-1.72602 -11.2477,-45.52808 -12.3761,-50.61787 l -1.2787,-5.76703 h -8.1693 -8.1693 l 0.2831,0.87968 c 1.5974,4.96504 13.4057,55.50417 14.0202,56.11862 0.3121,0.31211 6.9448,0.42291 12.2605,0.20496 z" style="fill:#ff7155;fill-opacity:1;stroke-width:1.47775" id="path1-73-0-5" clip-path="url(#clipPath127-8-9-4)" transform="matrix(1.0007032,0,0,1.0007032,-688.64469,-0.68559325)" />
+  <path d="m 1453.2483,782.12965 a 27.717366,27.717366 0 0 1 -27.7174,27.71741 v 27.71756 h 27.7174 a 27.717366,27.717366 0 0 1 27.7177,-27.71756 v -27.71741 z" style="fill:#ff7155;fill-rule:evenodd;stroke-width:3.00212;stroke-linejoin:round;stroke-miterlimit:0;paint-order:stroke markers fill" id="path109-0-5-1" />
+  <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:3.00684;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" d="m 1368.1672,839.27855 27.8396,55.54573 27.9298,-55.46343 z" id="path81-1-83-4" />
+  <g id="g90-2-9-3" transform="matrix(1.0022831,0,0,1.0022831,-1495.7496,-2.0482426)">
+    <rect style="opacity:1;fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" id="rect81-9-4-6" width="27.801706" height="27.655603" x="3113.8684" y="924.48114" />
+    <rect style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" id="rect81-3-0-8-3" width="27.801706" height="27.655603" x="3086.0667" y="896.82556" />
+  </g>
+  <g id="g82-3-3-9" transform="matrix(1.0022831,0,0,1.0022831,-1668.0665,55.385861)">
+    <rect style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:4.2971;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" id="rect81-2-8-9-2" width="39.822224" height="39.612949" x="2875.8953" y="-1608.3773" transform="rotate(45)" />
+    <rect style="opacity:1;fill:none;fill-opacity:1;fill-rule:evenodd;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" id="rect82-8-7-1" width="55.331543" height="55.394512" x="3143.3821" y="896.63708" />
+  </g>
+  <g id="g85-5-6-9" clip-path="url(#clipPath85-2-8-6)" transform="matrix(1.0022831,0,0,1.0022831,-1782.3472,55.053917)">
+    <path style="opacity:1;fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke:#ff7155;stroke-width:8;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 3198.6315,896.85629 -55.3958,54.95732" id="path82-7-4-8" />
+    <path style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ff7155;stroke-width:8;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 3143.2357,896.85629 55.3958,54.95732" id="path82-4-7-5-2" />
+  </g>
+  <rect style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:8.01826;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" id="rect83-0-8-3" width="51.859848" height="54.057289" x="1484.0989" y="953.85016" />
+  <g id="g89-8-6-4" transform="matrix(1.0022831,0,0,1.0022831,-1610.7375,-173.96485)">
+    <path style="opacity:1;fill:#fff9e0;fill-opacity:1;fill-rule:evenodd;stroke:#ff7155;stroke-width:7.99999;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 3170.7624,896.68944 v 55.29379" id="path88-9-1-0" />
+    <path style="fill:#fff9e0;fill-opacity:1;fill-rule:evenodd;stroke:#ff7155;stroke-width:8.0112;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 3198.8302,924.33634 h -55.4488" id="path88-8-3-5-2" />
+  </g>
+  <g id="g106-0-5-3" transform="matrix(1.1831013,0,0,1.1831013,-683.30168,-341.26968)" clip-path="url(#clipPath106-7-0-2)">
+    <path style="opacity:1;fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ff7155;stroke-width:10.0577;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 1819.2447,928.00724 30.8774,33.2688 m -4.9889,-11.46058" id="path105-7-1-1" />
+    <path style="fill:#ff7155;fill-rule:evenodd;stroke-width:1.25721;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" d="m 1828.9263,910.25532 -7.3755,6.83809 39.6273,42.70168 7.3721,-6.84177 z" id="path105-0-4-96-9" />
+    <path style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#ff7155;stroke-width:10.0577;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke" d="m 1860.7258,889.52933 30.8589,33.2859 m -11.0541,-5.83441" id="path105-8-7-4-8" />
+    <path style="fill:#ff7155;fill-rule:evenodd;stroke-width:1.25721;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" d="m 1842.2976,897.85204 7.372,-6.84177 39.609,42.71878 -7.3756,6.83809 z" id="path105-0-2-8-5-9" />
+    <path style="fill:#ff7155;fill-rule:evenodd;stroke-width:1.25721;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" d="m 1836.1131,897.2085 -7.3754,6.83808 45.9895,49.56059 7.3722,-6.84177 z" id="path105-0-7-3-42-8" />
+  </g>
+  <path id="path122-3-7-5-9" style="fill:#ff7155;fill-rule:evenodd;stroke-width:2.10299;stroke-linejoin:round;stroke-miterlimit:0;paint-order:stroke markers fill" d="m 2120.8163,1068.4257 h -8.1742 v 55.4147 h 8.0403 2.7973 c -1.5163,-0.5498 -2.5962,-1.9955 -2.5962,-3.7063 0,-2.1863 1.7602,-3.9465 3.9465,-3.9465 h 4.9519 c 3.8353,0 4.3838,-1.8138 1.7473,-4.5925 -5.1063,-5.3814 -8.7099,-12.2178 -10.114,-19.8577 h 46.5801 v -6.4415 h -47.179 v -4.2881 h 47.2317 v -6.4414 h -47.2317 z" transform="matrix(1.0007032,0,0,1.0007032,-688.81127,-229.71578)" />
+  <g id="g124-1-3-1" transform="matrix(1.0007032,0,0,1.0007032,-115.4453,-115.11022)">
+    <path style="fill:url(#linearGradient120-0-2-1);fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;stroke-opacity:1;paint-order:fill markers stroke" id="rect80-7-00-2-3" width="55.68811" height="55.834274" x="3143.0896" y="896.56403" transform="matrix(0.35474217,0.29757939,-0.35296464,0.28496177,826.5153,-236.9838)" d="m 3143.0896,896.56403 a 55.76124,55.76124 45.075093 0 1 55.6881,55.83427 v 0 a 55.76124,55.76124 45.075093 0 1 -55.6881,-55.83427 z" />
+    <path style="fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" id="rect80-2-8-6-5" width="55.68811" height="55.834274" x="3143.0896" y="896.56403" transform="matrix(-0.50056426,0,0,0.41178123,3198.4203,617.13657)" d="m 3143.0896,896.56403 a 55.76124,55.76124 45.075093 0 1 55.6881,55.83427 v 0 a 55.76124,55.76124 45.075093 0 1 -55.6881,-55.83427 z" />
+    <path style="fill:url(#linearGradient3569);fill-opacity:1;fill-rule:evenodd;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;paint-order:fill markers stroke" id="rect80-2-9-3-8-1" width="55.68811" height="55.834274" x="3143.0896" y="896.56403" transform="matrix(0.50056426,0,0,0.41178123,51.716044,617.13657)" d="m 3143.0896,896.56403 a 55.76124,55.76124 45.075093 0 1 55.6881,55.83427 v 0 a 55.76124,55.76124 45.075093 0 1 -55.6881,-55.83427 z" />
+    <rect style="opacity:1;fill:#ff7155;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke markers fill" id="rect119-4-2-4" width="9.3017578" height="9.3017578" x="1620.3662" y="981.59381" ry="4.6476107" rx="4.6476107" />
+  </g>
+  <path d="m 1587.4781,839.41412 v 18.4025 c -1.1678,20.76557 -18.3272,37.01694 -39.1254,37.05483 l -8.2756,0.13499 v -55.72717 z" style="fill:url(#linearGradient3570);fill-rule:evenodd;stroke-width:3.00211;stroke-linejoin:round;stroke-miterlimit:0;paint-order:stroke markers fill" id="path123-5-6-2" />
+  <path d="m 1526.0815,793.00634 v 11.63325 h -17.6257 v 11.7967 h -17.4941 v 21.15166 h 47.219 v -19.08936 h 0.1132 v -13.859 h -0.014 v -11.63325 z" style="fill:#ff7155;fill-rule:evenodd;stroke-width:2.04719;stroke-linejoin:round;stroke-miterlimit:0;paint-order:stroke markers fill" id="path125-0-6-5" />
+</svg>

@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Liguria Transatlantica</title>
   <meta name="description" content="Musica, territorio e cultura dal 2022 al 2026. Liguria Transatlantica e Associazione Culturale Rua Madureira.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/RedHatDisplay-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261127-1">
 </head>
 <body>
   <a class="skip-link" href="#top">Vai al contenuto</a>
@@ -85,12 +83,20 @@
         <span>SCAMBIO CULTURALE</span>
         <h3>Dalla Liguria<br>al mondo</h3>
         <p>Proiettare il patrimonio musicale ligure in un panorama culturale internazionale.</p>
+        <div class="cultural-route" aria-hidden="true">
+          <svg viewBox="0 0 420 70" fill="none"><path d="M12 49 C115 -10 290 -10 408 49" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="12" cy="49" r="6" fill="currentColor"/><circle cx="408" cy="49" r="6" fill="currentColor"/></svg>
+          <div class="route-ports"><span>Liguria</span><span>Mondo</span></div>
+        </div>
       </article>
-      <div class="direction-symbol" aria-hidden="true">↔</div>
+      <div class="direction-symbol" aria-hidden="true"><span>Uno scambio<br>continuo</span></div>
       <article class="direction reveal">
         <span>SCENE INTERNAZIONALI</span>
         <h3>Dal mondo<br>alla Liguria</h3>
         <p>Portare scene musicali internazionali nei comuni e negli spazi del territorio ligure.</p>
+        <div class="cultural-route" aria-hidden="true">
+          <svg viewBox="0 0 420 70" fill="none"><path d="M12 49 C115 -10 290 -10 408 49" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="12" cy="49" r="6" fill="currentColor"/><circle cx="408" cy="49" r="6" fill="currentColor"/></svg>
+          <div class="route-ports"><span>Mondo</span><span>Liguria</span></div>
+        </div>
       </article>
     </section>
 
@@ -101,12 +107,12 @@
         <h2>Culture in <em>motion</em></h2>
       </div>
       <div class="pillar-grid">
-        <article class="pillar reveal"><span>01</span><h3>Ricerca & produzione</h3><p>Vinile, memoria, repertori e linguaggi contemporanei.</p></article>
-        <article class="pillar reveal"><span>02</span><h3>Festival & weekender</h3><p>Esperienze musicali curate, open air e produzioni diffuse.</p></article>
-        <article class="pillar reveal"><span>03</span><h3>Club & sound system</h3><p>Ascolto, ricerca sonora, artisti e scene internazionali.</p></article>
-        <article class="pillar reveal"><span>04</span><h3>Riviera & prossimità</h3><p>Piazze, mercati, borghi e spiagge: cultura nella vita quotidiana.</p></article>
-        <article class="pillar reveal"><span>05</span><h3>Spazio pubblico</h3><p>Piazze, mercati e quartieri oltre i circuiti consueti.</p></article>
-        <article class="pillar coral reveal"><span>06</span><h3>Co-progettazione</h3><p>Collaborazioni con associazioni, operatori e istituzioni.</p></article>
+        <article class="pillar reveal"><img class="format-symbol" data-motion="record" src="assets/brand/segno-ricerca.svg" alt="" width="72" height="72" loading="lazy" aria-hidden="true"><h3>Ricerca & produzione</h3><p>Vinile, memoria, repertori e linguaggi contemporanei.</p></article>
+        <article class="pillar reveal"><img class="format-symbol" data-motion="rhythm" src="assets/brand/segno-festival.svg" alt="" width="72" height="72" loading="lazy" aria-hidden="true"><h3>Festival & weekender</h3><p>Esperienze musicali curate, open air e produzioni diffuse.</p></article>
+        <article class="pillar reveal"><img class="format-symbol" data-motion="propeller" src="assets/brand/segno-club.svg" alt="" width="72" height="72" loading="lazy" aria-hidden="true"><h3>Club & sound system</h3><p>Ascolto, ricerca sonora, artisti e scene internazionali.</p></article>
+        <article class="pillar reveal"><img class="format-symbol" data-motion="wave" src="assets/brand/segno-riviera.svg" alt="" width="72" height="72" loading="lazy" aria-hidden="true"><h3>Riviera & prossimità</h3><p>Piazze, mercati, borghi e spiagge: cultura nella vita quotidiana.</p></article>
+        <article class="pillar reveal"><img class="format-symbol" data-motion="open" src="assets/brand/segno-spazio.svg" alt="" width="72" height="72" loading="lazy" aria-hidden="true"><h3>Spazio pubblico</h3><p>Piazze, mercati e quartieri oltre i circuiti consueti.</p></article>
+        <article class="pillar coral reveal"><img class="format-symbol" data-motion="connect" src="assets/brand/segno-reti.svg" alt="" width="72" height="72" loading="lazy" aria-hidden="true"><h3>Co-progettazione</h3><p>Collaborazioni con associazioni, operatori e istituzioni.</p></article>
       </div>
     </section>
 
@@ -146,7 +152,7 @@
 
 <section id="aftermovie" class="aftermovies section" aria-labelledby="aftermovie-title">
   <div class="section-heading reveal">
-    <p class="eyebrow">Premi play. Torna lì.</p>
+    <p class="eyebrow">Archivio di viaggio · 2022–2025</p>
     <h2 id="aftermovie-title">Quattro edizioni.<br><em>La stessa energia.</em></h2>
   </div>
   <p class="film-intro">Le persone, i luoghi, la musica. Rivivi il festival attraverso i nostri aftermovie.</p>
@@ -180,19 +186,33 @@
         <p class="eyebrow">Cultura di prossimità</p>
         <h2>La cultura abita<br><em>la città</em></h2>
       </div>
-      <div class="territory-grid">
+<div class="territory-grid">
         <article class="photo-card coral-card reveal">
+          <div class="postcard-heading"><span>Genova / Certosa</span><span>Vita di quartiere</span></div>
           <img loading="lazy" decoding="async" src="assets/photos/certosa-persone-2023.jpg" alt="Sorrisi e musica tra i banchi del mercato a Certosa, 2023">
-          <div><span>2022–2024</span><h3>Certosa / Bolezùmme</h3><p>Musica, vinile, street art, talk e operatori del mercato.</p></div>
+          <div class="postcard-copy"><span class="postcard-date">2022–2024</span><h3>Certosa / Bolezùmme</h3><p>Musica, vinile, street art, talk e operatori del mercato.</p></div>
         </article>
         <article class="photo-card reveal">
+          <div class="postcard-heading"><span>Genova / Centro storico</span><span>Spazio pubblico</span></div>
           <img loading="lazy" decoding="async" src="assets/extracted/17_05804f27.jpeg" alt="Piazza affollata durante un evento">
-          <div><span>2026</span><h3>ERAORA / Piazza Embriaci</h3><p>Curatela musicale per il 25 aprile dedicata a memoria e culture diasporiche.</p></div>
+          <div class="postcard-copy"><span class="postcard-date">2026</span><h3>ERAORA / Piazza Embriaci</h3><p>Curatela musicale per il 25 aprile dedicata a memoria e culture diasporiche.</p></div>
         </article>
-        <article class="location-strip reveal">
-          <div><b>Riviera</b><span>Varigotti · Calandre · Ventimiglia</span></div>
-          <div><b>Costa</b><span>Quinto al Mare · Andora</span></div>
-          <div><b>Entroterra</b><span>Crocefieschi · Villa Faraldi · Andature</span></div>
+        <article class="location-strip reveal" aria-label="Le destinazioni del progetto">
+          <div class="destination destination-riviera">
+            <p class="destination-label">Le nostre rotte</p>
+            <img src="assets/brand/segno-festival.svg" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+            <b>Riviera</b><span>Varigotti · Calandre · Ventimiglia</span>
+          </div>
+          <div class="destination destination-costa">
+            <p class="destination-label">Le nostre rotte</p>
+            <img src="assets/brand/nave-prua-corallo.svg" alt="" width="64" height="82" loading="lazy" aria-hidden="true">
+            <b>Costa</b><span>Quinto al Mare · Andora</span>
+          </div>
+          <div class="destination destination-entroterra">
+            <p class="destination-label">Le nostre rotte</p>
+            <img src="assets/brand/segno-riviera.svg" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+            <b>Entroterra</b><span>Crocefieschi · Villa Faraldi · Andature</span>
+          </div>
         </article>
       </div>
     </section>
@@ -206,6 +226,7 @@
         <img loading="lazy" decoding="async" src="assets/photos/live-festival-2025.jpg" alt="Un artista sul palco tra le mani alzate del pubblico, Festival 2025">
       </div>
       <div class="artist-list reveal" aria-label="Artisti ospitati">
+        <p class="poster-label">Incontri musicali · 2022–2026</p>
         <span>Nu Genea</span><span>Moodymann</span><span>Seun Kuti</span><span>Egypt 80</span>
         <span>Cosmo</span><span>Modeselektor</span><span>Folamour</span><span>Venerus</span>
         <span>Quantic</span><span>Nicky Siano</span><span>Mad Professor</span><span>Calibro 35</span>
@@ -214,18 +235,65 @@
       </div>
     </section>
 
-      <div class="moments-grid">
-        <figure><img loading="lazy" decoding="async" src="assets/photos/riviera-sorrisi-2025.jpg" alt="Sorrisi e incontri al festival sulla Riviera nel 2025"><figcaption>Incontri che diventano ricordi.</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="assets/photos/riviera-vinile-2025.jpg" alt="Un disco in vinile sul giradischi durante il festival nel 2025"><figcaption>La ricerca, sempre sul piatto.</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="assets/photos/riviera-dance-2025.jpg" alt="Il pubblico balla al sole durante il festival nel 2025"><figcaption>Il nostro posto al sole.</figcaption></figure>
-      </div>
+      <section class="photo-table" aria-label="Ricordi del festival, due mani di fotografie">
+        <div class="moments-grid moments-fan" id="photo-hand" role="group" aria-label="Cinque fotografie a ventaglio">
+          <figure class="moment-card">
+            <button class="moment-select" type="button" aria-pressed="false" aria-label="Metti in primo piano: Incontri che diventano ricordi.">
+              <span class="card-flip">
+                <span class="photo-card-front"><span class="card-brand" aria-hidden="true">TRANSATLANTICA</span><img loading="lazy" decoding="async" src="assets/photos/riviera-sorrisi-2025.jpg" alt="Sorrisi e incontri al festival sulla Riviera nel 2025"><span class="moment-caption">Incontri che diventano ricordi.</span></span>
+                <span class="photo-card-back" aria-hidden="true"><img src="assets/brand/retro-carte.svg" alt="" width="742" height="1028"></span>
+              </span>
+            </button>
+          </figure>
+          <figure class="moment-card">
+            <button class="moment-select" type="button" aria-pressed="false" aria-label="Metti in primo piano: La ricerca, sempre sul piatto.">
+              <span class="card-flip">
+                <span class="photo-card-front"><span class="card-brand" aria-hidden="true">TRANSATLANTICA</span><img loading="lazy" decoding="async" src="assets/photos/riviera-vinile-2025.jpg" alt="Un disco in vinile sul giradischi al festival"><span class="moment-caption">La ricerca, sempre sul piatto.</span></span>
+                <span class="photo-card-back" aria-hidden="true"><img src="assets/brand/retro-carte.svg" alt="" width="742" height="1028"></span>
+              </span>
+            </button>
+          </figure>
+          <figure class="moment-card">
+            <button class="moment-select" type="button" aria-pressed="false" aria-label="Metti in primo piano: Il nostro posto al sole.">
+              <span class="card-flip">
+                <span class="photo-card-front"><span class="card-brand" aria-hidden="true">TRANSATLANTICA</span><img loading="lazy" decoding="async" src="assets/photos/riviera-dance-2025.jpg" alt="Il pubblico balla al sole durante il festival"><span class="moment-caption">Il nostro posto al sole.</span></span>
+                <span class="photo-card-back" aria-hidden="true"><img src="assets/brand/retro-carte.svg" alt="" width="742" height="1028"></span>
+              </span>
+            </button>
+          </figure>
+          <figure class="moment-card">
+            <button class="moment-select" type="button" aria-pressed="false" aria-label="Metti in primo piano: Una città che si incontra.">
+              <span class="card-flip">
+                <span class="photo-card-front"><span class="card-brand" aria-hidden="true">TRANSATLANTICA</span><img loading="lazy" decoding="async" src="assets/photos/live-villa-bombrini-2023.jpg" alt="Il pubblico di Villa Bombrini visto dalla console nel 2023"><span class="moment-caption">Una città che si incontra.</span></span>
+                <span class="photo-card-back" aria-hidden="true"><img src="assets/brand/retro-carte.svg" alt="" width="742" height="1028"></span>
+              </span>
+            </button>
+          </figure>
+          <figure class="moment-card">
+            <button class="moment-select" type="button" aria-pressed="false" aria-label="Metti in primo piano: La musica abita il quartiere.">
+              <span class="card-flip">
+                <span class="photo-card-front"><span class="card-brand" aria-hidden="true">TRANSATLANTICA</span><img loading="lazy" decoding="async" src="assets/photos/certosa-persone-2023.jpg" alt="Sorrisi e musica al mercato di Certosa nel 2023"><span class="moment-caption">La musica abita il quartiere.</span></span>
+                <span class="photo-card-back" aria-hidden="true"><img src="assets/brand/retro-carte.svg" alt="" width="742" height="1028"></span>
+              </span>
+            </button>
+          </figure>
+        </div>
+        <div class="photo-dealer">
+          <button class="deal-button" type="button" aria-controls="photo-hand" aria-label="Distribuisci altre cinque fotografie">
+            <span class="deck-stack" aria-hidden="true"><img src="assets/brand/retro-carte.svg" alt="" width="742" height="1028"></span>
+            <span class="deal-label">Scopri altre cinque foto</span>
+          </button>
+          <p class="deal-status" role="status" aria-live="polite">Mano 1 di 2</p>
+        </div>
+      </section>
     <section id="numeri" class="numbers section">
       <div class="numbers-title reveal">
         <p class="eyebrow">Cinque anni in numeri</p>
         <h2>5 anni di<br>attività</h2>
       </div>
+      <article class="metric metric-featured reveal"><p class="eyebrow">2022–2026 · Tutte le attività</p><strong>25.500</strong><span>Partecipazioni complessive</span><p class="metric-context">Cinque anni di musica, luoghi e persone.</p></article>
       <div class="metric-grid">
-        <article class="metric reveal"><strong>25.500</strong><span>Partecipazioni complessive</span></article>
+        
         <article class="metric reveal"><strong>5</strong><span>Annualità di attività</span></article>
         <article class="metric reveal"><strong>3 M</strong><span>Reach Facebook cumulativo</span></article>
         <article class="metric reveal"><strong>185</strong><span>Coinvolgimenti nei team</span></article>
@@ -258,6 +326,7 @@
       <div class="collaboration-copy reveal">
         <p class="eyebrow">Progetti da costruire insieme</p>
         <h2>Costruiamo cultura<br><em>insieme</em></h2>
+        <img class="collaboration-ship" src="assets/brand/nave-prua-corallo.svg" alt="" width="194" height="250" loading="lazy" aria-hidden="true">
       </div>
       <div class="collab-grid">
         <article class="reveal"><span>01</span><h3>Spazi e patrimonio</h3><p>Concessione e utilizzo temporaneo di piazze, mercati, parchi e luoghi culturali.</p></article>
@@ -269,6 +338,7 @@
   </main>
 
   <footer>
+    <img class="footer-mosaic" src="assets/brand/mosaico-corallo.svg" alt="" width="300" height="300" loading="lazy" aria-hidden="true">
     <div class="footer-mark">LIGURIA<br>TRANSATLANTICA</div>
     <div class="footer-info">
       <p>Associazione Culturale Rua Madureira</p>
@@ -277,9 +347,25 @@
     <a href="#top" class="back-top" aria-label="Torna in cima">Torna su</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261127-1"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

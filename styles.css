@@ -1103,3 +1103,49 @@ html { scroll-padding-top: 115px; }
   }
 }
 
+
+/* Approfondimenti sui progetti, apribili senza lasciare la pagina. */
+.project-details { border-top: 1px solid var(--line); margin-top: 28px; }
+.project-details summary { list-style: none; cursor: pointer; padding: 17px 30px 17px 0; font-size: 15px; font-weight: 700; position: relative; }
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font-size: 24px; font-weight: 400; }
+.project-details[open] summary::after { content: '−'; }
+.project-details summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.project-details-body { padding: 4px 0 18px; }
+.project-facts { margin: 0; }
+.project-facts > div { padding: 14px 0; border-top: 1px dashed var(--line); }
+.project-facts dt { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 5px; }
+.project-facts dd { margin: 0; font-size: 15px; line-height: 1.65; }
+.project-details-body > p { font-size: 15px; margin-top: 18px; }
+.project-text-link { display: inline-block; border-bottom: 1px solid currentColor; font-weight: 700; font-size: 14px; }
+.territory .postcard-details { margin: auto 14px 0; }
+.territory .postcard-details .project-details-body { display: block; padding: 0 0 15px; }
+.territory .postcard-details .project-facts > div { display: block; padding: 12px 0; }
+.territory .postcard-copy { flex: 1; }
+/* Invito finale come biglietto d'imbarco. */
+.boarding-pass { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); margin-top: 25px; border: 1px solid var(--navy); border-top: 6px solid var(--coral); background: var(--cream); box-shadow: 8px 9px 0 #202f420d; }
+.boarding-main { padding: 42px; }
+.boarding-main h3 { font: 500 clamp(34px,4vw,56px)/1.08 'Red Hat Display',Arial,sans-serif; text-transform: uppercase; letter-spacing: -.015em; margin: 0 0 25px; }
+.boarding-main > p:not(.eyebrow) { max-width: 550px; font-size: 16px; }
+.boarding-main .boarding-audience { font-size: 13px; margin-bottom: 0; }
+.boarding-actions { position: relative; padding: 42px; border-left: 1px dashed var(--navy); display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 20px; }
+.boarding-actions::before,.boarding-actions::after { content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border: 1px solid var(--navy); border-radius: 50%; background: var(--cream); }
+.boarding-actions::before { top: -9px; }.boarding-actions::after { bottom: -9px; }
+.boarding-issuer { font-size: 14px; line-height: 1.5; }
+.boarding-download,.boarding-email { display: inline-block; padding: 14px 21px; background: var(--navy); color: var(--cream); border: 1px solid var(--navy); border-radius: 2px; font-size: 14px; font-weight: 700; box-shadow: 4px 4px 0 var(--coral); }
+.boarding-download:hover,.boarding-email:hover { background: var(--coral); color: var(--navy); }
+.boarding-document { font-size: 13px; }
+.boarding-contact { font-size: 15px; overflow-wrap: anywhere; }
+.boarding-person { font-size: 14px; }
+.font-fallback .boarding-main h3 { font-size: clamp(31px,3.6vw,49px); letter-spacing: -.04em; font-weight: 500; }
+@media(max-width:720px) {
+ .boarding-pass { grid-template-columns: 1fr; margin-top: 0; }
+ .boarding-main { padding: 30px 24px; }
+ .boarding-actions { padding: 30px 24px; border-left: 0; border-top: 1px dashed var(--navy); }
+ .boarding-actions::before,.boarding-actions::after { top: -9px; bottom: auto; }
+ .boarding-actions::before { left: -9px; }.boarding-actions::after { right: -9px; left: auto; }
+ .boarding-main h3 { font-size: 37px; }
+ .boarding-main > p:not(.eyebrow) { font-size: 15px; }
+ .territory .postcard-details { margin-inline: 8px; }
+}
+

@@ -993,3 +993,39 @@ html { scroll-padding-top: 115px; }
   .nav a[aria-current="location"] { box-shadow: inset 4px 0 0 var(--navy); }
 }
 @media (prefers-reduced-motion:reduce) { .menu-toggle span { transition: none; } }
+
+/* Invito iniziale coordinato ai biglietti e al comando del mazzo. */
+.hero .round-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  min-height: 54px;
+  border: 1px solid var(--cream);
+  border-radius: 3px;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Red Hat Display', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  line-height: 1.2;
+  box-shadow: 4px 4px 0 var(--coral);
+  transition: transform 200ms, box-shadow 200ms, background 200ms;
+}
+.hero .round-link::before, .hero .round-link::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: calc(50% - 4px);
+  border-radius: 50%;
+  background: var(--coral);
+  border: 1px solid var(--cream);
+}
+.hero .round-link::before { left: -5px; }
+.hero .round-link::after { right: -5px; }
+.hero .round-link:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--coral); }
+.hero .round-link:active { transform: translate(4px, 4px); box-shadow: none; }

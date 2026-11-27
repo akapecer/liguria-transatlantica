@@ -181,23 +181,40 @@ document.querySelectorAll('.timeline .year').forEach(panel => {
 const heroVideo = document.querySelector('.hero-video');
 if (heroVideo) {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const playButton = document.querySelector('.hero-play');
+  // Safari richiede anche le proprietà, oltre agli attributi HTML.
+  heroVideo.defaultMuted = true;
+  heroVideo.muted = true;
+  heroVideo.playsInline = true;
+  function startHeroVideo(explicit = false) {
+    if (document.hidden || (motionPreference.matches && !explicit)) return;
+    heroVideo.muted = true;
+    const attempt = heroVideo.play();
+    if (attempt) attempt.catch(error => {
+      if (error.name === 'NotAllowedError' && !motionPreference.matches) playButton.hidden = false;
+    });
+  }
   function syncHeroPlayback() {
     if (motionPreference.matches || document.hidden) {
       heroVideo.pause();
-      if (motionPreference.matches) heroVideo.removeAttribute('autoplay');
+      playButton.hidden = true;
     } else {
-      heroVideo.muted = true;
-      heroVideo.play().catch(() => { /* Il poster resta visibile se l'avvio è bloccato. */ });
+      heroVideo.autoplay = true;
+      startHeroVideo();
     }
   }
+  heroVideo.addEventListener('playing', () => { playButton.hidden = true; });
+  heroVideo.addEventListener('loadeddata', () => startHeroVideo());
+  heroVideo.addEventListener('canplay', () => startHeroVideo());
+  window.addEventListener('pageshow', syncHeroPlayback);
   motionPreference.addEventListener('change', syncHeroPlayback);
   document.addEventListener('visibilitychange', syncHeroPlayback);
+  document.addEventListener('pointerdown', () => {
+    if (heroVideo.paused) startHeroVideo();
+  }, { once: true, passive: true });
+  playButton.addEventListener('click', () => startHeroVideo(true));
   syncHeroPlayback();
 }
-
-
-
-
 // Evidenzia la sezione corrente durante lo scorrimento, nell'ordine reale della pagina.
 const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
 const navigationTargets = sectionLinks.map(link => ({link, section: document.querySelector(link.getAttribute('href'))})).filter(item => item.section);
@@ -315,3 +332,4 @@ if (document.fonts) {
 } else {
   document.documentElement.classList.add('font-fallback');
 }
+

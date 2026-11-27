@@ -160,3 +160,20 @@ document.querySelectorAll('.timeline .year').forEach(panel => {
 });
 
 
+
+const heroVideo = document.querySelector('.hero-video');
+if (heroVideo) {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncHeroPlayback() {
+    if (motionPreference.matches || document.hidden) {
+      heroVideo.pause();
+      if (motionPreference.matches) heroVideo.removeAttribute('autoplay');
+    } else {
+      heroVideo.muted = true;
+      heroVideo.play().catch(() => { /* Il poster resta visibile se l'avvio è bloccato. */ });
+    }
+  }
+  motionPreference.addEventListener('change', syncHeroPlayback);
+  document.addEventListener('visibilitychange', syncHeroPlayback);
+  syncHeroPlayback();
+}

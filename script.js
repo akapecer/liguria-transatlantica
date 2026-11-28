@@ -353,13 +353,15 @@ if (lowerDirectionTicket) {
   function updateTicketPosition() {
     ticketFrame = false;
     let progress = 0;
+    const mobile = mobileTicket.matches;
     if (!ticketMotion.matches) {
       // Misura la cucitura nel layout originale, senza includere la rotazione.
       const seamY = ticketContainer.getBoundingClientRect().top + lowerDirectionTicket.offsetTop;
-      const fraction = Math.max(0, Math.min(1, (window.innerHeight * .82 - seamY) / (window.innerHeight * .5)));
+      const start = window.innerHeight * (mobile ? .82 : .45);
+      const distance = window.innerHeight * (mobile ? .5 : .55);
+      const fraction = Math.max(0, Math.min(1, (start - seamY) / distance));
       progress = fraction * fraction * (3 - 2 * fraction);
     }
-    const mobile = mobileTicket.matches;
     lowerDirectionTicket.style.setProperty('--ticket-x', `${(mobile ? -4 : 42) * progress}px`);
     lowerDirectionTicket.style.setProperty('--ticket-y', `${(mobile ? 26 : 12) * progress}px`);
     lowerDirectionTicket.style.setProperty('--ticket-angle', `${(mobile ? -2 : 1.5) * progress}deg`);
@@ -554,7 +556,7 @@ const directionPanels = Array.from(document.querySelectorAll('.directions .direc
 function fitDirectionProfile(panel) {
   const width = panel.offsetWidth, height = panel.offsetHeight;
   if (!width || !height) return;
-  const radius = width > 500 ? 32 : 20;
+  const radius = window.matchMedia('(min-width:721px)').matches ? 58 : 20;
   const top = height / 2 - radius, bottom = height / 2 + radius;
   const outline = 'M1 1H' + (width-1) + 'V' + top + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width-1) + ' ' + bottom + 'V' + (height-1) + 'H1V' + bottom + 'A' + radius + ' ' + radius + ' 0 0 0 1 ' + top + 'Z';
   function svg(fill, stroke) {

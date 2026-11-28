@@ -1480,3 +1480,5 @@ html { scroll-padding-top: 115px; }
  .directions .direction-symbol { top: var(--direction-seam-y,50%); width: 140px; font-size: 12px; }
  .directions .direction-symbol br { display: none; }
 }
+
+@media(min-width:721px) { .directions { column-gap: 0; } }

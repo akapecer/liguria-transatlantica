@@ -1489,3 +1489,12 @@ html { scroll-padding-top: 115px; }
  .directions .direction-symbol { width: 100px; font-size: 12px; line-height: 1.5; }
  .directions .direction-symbol br { display: initial; }
 }
+
+/* Pulsanti piatti: niente ombre negli stati normale, hover o pressione. */
+button, button::before, button::after,
+.nav a, .nav a::before, .nav a::after,
+.round-link, .page-ticket-link, .boarding-download, .boarding-email,
+.back-top, [role="button"], .deal-label { box-shadow: none !important; text-shadow: none !important; filter: none !important; }
+.hero .round-link:hover,.hero .round-link:active,
+.deal-button:not(:disabled):hover .deal-label,
+.deal-button:not(:disabled):active .deal-label { transform: none; }

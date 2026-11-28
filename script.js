@@ -447,17 +447,25 @@ if (festivalGallery) {
     const direction = index > current ? 1 : -1;
     const outgoing = slides[current], incoming = slides[next];
     if (!motion.matches) {
+      const previousTransforms = slides.map(slide => slide.style.transform);
+      const outgoingIndex = slides.indexOf(outgoing);
+      rotatePostcards(next);
       outgoing.style.zIndex = '10';
       incoming.style.zIndex = '9';
       const distance = stage.clientWidth * 1.12;
       const departure = 'translate(' + (-direction * distance) + 'px,-24px) rotate(' + (-direction * 10) + 'deg)';
-      const exit = outgoing.animate([{transform:outgoing.style.transform},{transform:departure}], {duration:440,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
-      await exit.finished.catch(() => {});
-      rotatePostcards(next);
+      const stackAnimations = slides.filter(slide => slide !== outgoing).map(slide => slide.animate([
+        {transform:previousTransforms[slides.indexOf(slide)]}, {transform:slide.style.transform}
+      ], {duration:650,easing:'cubic-bezier(.22,.65,.3,1)',fill:'forwards'}));
+      const exit = outgoing.animate([{transform:previousTransforms[outgoingIndex]},{transform:departure}], {duration:650,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});
+      await Promise.all([exit, ...stackAnimations].map(animation => animation.finished.catch(() => {})));
+      outgoing.style.zIndex = '1';
       exit.cancel();
-      const settle = outgoing.animate([{transform:departure},{transform:outgoing.style.transform}], {duration:360,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'});
+      stackAnimations.forEach(animation => animation.cancel());
+      const settle = outgoing.animate([{transform:departure},{transform:outgoing.style.transform}], {duration:520,easing:'cubic-bezier(.22,.65,.3,1)',fill:'forwards'});
       await settle.finished.catch(() => {});
       settle.cancel();
+      arrangePostcards();
     } else {
       rotatePostcards(next);
     }

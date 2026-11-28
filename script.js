@@ -406,7 +406,19 @@ if (festivalGallery) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const stage = festivalGallery.querySelector('.gallery-stage');
   let current = 0, requested = 0, requestId = 0, timer = null;
-  let userPaused = motion.matches, inView = false;
+  let userPaused = motion.matches, inView = false, dealing = false;
+  function arrangePostcards() {
+    slides.forEach((slide, i) => {
+      const depth = (i - current + slides.length) % slides.length;
+      slide.hidden = false;
+      slide.setAttribute("aria-hidden", String(depth !== 0));
+      slide.classList.toggle("is-active", depth === 0);
+      slide.style.zIndex = String(slides.length - depth);
+      const angles = [-1.1, 2.6, -3.2, 1.8, -2];
+      slide.style.transform = `translate(${depth ? (depth % 2 ? 1 : -1) * (8 + depth * 3) : 0}px, ${depth * 5}px) rotate(${angles[depth]}deg)`;
+    });
+  }
+  arrangePostcards();
   function scheduleGallery() {
     clearTimeout(timer);
     const paused = userPaused;
@@ -417,17 +429,31 @@ if (festivalGallery) {
   async function showSlide(index, manual = true) {
     clearTimeout(timer);
     if (manual) userPaused = true;
+    if (dealing) { scheduleGallery(); return; }
     requested = (index + slides.length) % slides.length;
     const next = requested, token = ++requestId;
     const image = slides[next].querySelector('img');
     image.loading = 'eager';
     try { await image.decode(); } catch { scheduleGallery(); return; }
     if (token !== requestId) return;
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== next;
-      slide.classList.toggle('is-active', i === next);
-    });
+    if (next === current) { scheduleGallery(); return; }
+    dealing = true;
+    const direction = index > current ? 1 : -1;
+    const outgoing = slides[current], incoming = slides[next];
+    if (!motion.matches) {
+      outgoing.style.zIndex = '10'; incoming.style.zIndex = '9';
+      const distance = stage.clientWidth * .85;
+      const oldTransform = outgoing.style.transform;
+      const animations = [
+        outgoing.animate([{transform:oldTransform,opacity:1},{transform:'translate(' + (-direction * distance) + 'px,-30px) rotate(' + (-direction * 12) + 'deg)',opacity:0}], {duration:680,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}),
+        incoming.animate([{transform:'translate(' + (direction * distance) + 'px,15px) rotate(' + (direction * 9) + 'deg)',opacity:0},{transform:'translate(0,0) rotate(-1.1deg)',opacity:1}], {duration:680,easing:'cubic-bezier(.22,.7,.25,1)',fill:'forwards'})
+      ];
+      await Promise.all(animations.map(animation => animation.finished.catch(() => {})));
+      animations.forEach(animation => animation.cancel());
+    }
     current = next;
+    arrangePostcards();
+    dealing = false;
     festivalGallery.querySelector('.gallery-caption').textContent = slides[next].dataset.caption;
     festivalGallery.querySelector('.gallery-position').textContent = `${next + 1} / ${slides.length}`;
     if (manual) festivalGallery.querySelector('.gallery-announcement').textContent = `Foto ${next + 1} di ${slides.length}. ${slides[next].dataset.caption}`;

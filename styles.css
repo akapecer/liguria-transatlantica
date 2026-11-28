@@ -1438,3 +1438,19 @@ html { scroll-padding-top: 115px; }
 .gallery-prev { left: 0; }.gallery-next { right: 0; }
 .gallery-side:focus-visible { outline: 2px dashed var(--cream); outline-offset: -12px; }
 .gallery-stage img { user-select: none; -webkit-user-drag: none; }
+
+/* Una pila di cartoline: ogni fotografia conserva la propria cornice. */
+.festival-gallery { overflow: hidden; padding-top: 75px; padding-bottom: 55px; }
+.gallery-stage { margin: 0 3% 40px; isolation: isolate; touch-action: pan-y; }
+.gallery-frame { display: grid; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.gallery-slide { grid-area: 1 / 1; padding: 13px 13px 34px; border: 1px solid var(--navy); background: var(--cream); box-shadow: 3px 7px 14px #202f4238; transform-origin: center; pointer-events: none; }
+.gallery-slide.is-active { animation: none; }
+.gallery-slide > img { height: clamp(350px,40vw,570px); }
+.gallery-side { width: 32%; z-index: 20; }
+.gallery-toolbar { position: relative; z-index: 1; }
+@media(max-width:720px) {
+ .festival-gallery { padding-top: 48px; }
+ .gallery-stage { margin: 0 3% 34px; }
+ .gallery-slide { padding: 8px 8px 25px; }
+ .gallery-slide > img { height: clamp(310px,90vw,490px); }
+}

@@ -428,7 +428,9 @@ if (festivalGallery) {
   function scheduleGallery() {
     clearTimeout(timer);
     const paused = userPaused;
-    toggle.textContent = paused ? 'Riprendi' : 'Pausa';
+    toggle.innerHTML = paused
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H10V19H7ZM14 5H17V19H14Z" fill="currentColor"/></svg>';
     toggle.setAttribute('aria-label', paused ? 'Avvia lo scorrimento automatico' : 'Metti in pausa lo scorrimento automatico');
     if (!paused && inView && !document.hidden) timer = setTimeout(() => showSlide(current + 1, false), 3500);
   }

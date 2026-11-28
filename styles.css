@@ -1430,3 +1430,11 @@ html { scroll-padding-top: 115px; }
 .nav a::after { background-image: var(--ticket-border, url('assets/brand/biglietto-nav.svg')); }
 
 .nav a::before { --ticket-default-profile: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%201H159V24A8%208%200%200%200%20159%2040V63H1V40A8%208%200%200%200%201%2024Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E"); -webkit-mask-image: var(--ticket-profile,var(--ticket-default-profile)); mask-image: var(--ticket-profile,var(--ticket-default-profile)); }
+
+/* Cartoline su fondo blu e comandi fotografici senza elementi visibili. */
+.project-index { background: var(--navy); }
+.project-index .project-preview { box-shadow: 6px 8px 0 #0003; }
+.gallery-side,.gallery-side:hover { top: 0; bottom: 0; width: 18%; min-height: 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; color: inherit; touch-action: pan-y; }
+.gallery-prev { left: 0; }.gallery-next { right: 0; }
+.gallery-side:focus-visible { outline: 2px dashed var(--cream); outline-offset: -12px; }
+.gallery-stage img { user-select: none; -webkit-user-drag: none; }

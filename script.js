@@ -433,8 +433,9 @@ if (festivalGallery) {
     if (manual) festivalGallery.querySelector('.gallery-announcement').textContent = `Foto ${next + 1} di ${slides.length}. ${slides[next].dataset.caption}`;
     scheduleGallery();
   }
-  festivalGallery.querySelector('.gallery-prev').addEventListener('click', () => showSlide(requested - 1));
-  festivalGallery.querySelector('.gallery-next').addEventListener('click', () => showSlide(requested + 1));
+  let suppressSideClickUntil = 0;
+  festivalGallery.querySelector('.gallery-prev').addEventListener('click', () => { if (Date.now() > suppressSideClickUntil) showSlide(requested - 1); });
+  festivalGallery.querySelector('.gallery-next').addEventListener('click', () => { if (Date.now() > suppressSideClickUntil) showSlide(requested + 1); });
   toggle.addEventListener('click', () => { userPaused = !userPaused; scheduleGallery(); });
   festivalGallery.addEventListener('focusin', event => {
     if (event.target !== toggle) { userPaused = true; scheduleGallery(); }
@@ -449,14 +450,17 @@ if (festivalGallery) {
   });
   let startPoint = null;
   stage.addEventListener('pointerdown', event => {
-    if (event.target.closest('button')) return;
+    if (event.target.closest('button:not(.gallery-side)')) return;
     startPoint = {x:event.clientX, y:event.clientY};
   });
   stage.addEventListener('pointerup', event => {
     if (!startPoint) return;
     const x = event.clientX - startPoint.x, y = event.clientY - startPoint.y;
     startPoint = null;
-    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) showSlide(requested + (x < 0 ? 1 : -1));
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) {
+      suppressSideClickUntil = Date.now() + 500;
+      showSlide(requested + (x < 0 ? 1 : -1));
+    }
   });
   stage.addEventListener('pointercancel', () => { startPoint = null; });
   if ('IntersectionObserver' in window) {

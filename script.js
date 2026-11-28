@@ -360,9 +360,9 @@ if (lowerDirectionTicket) {
       progress = fraction * fraction * (3 - 2 * fraction);
     }
     const mobile = mobileTicket.matches;
-    lowerDirectionTicket.style.setProperty('--ticket-x', `${(mobile ? -4 : 14) * progress}px`);
-    lowerDirectionTicket.style.setProperty('--ticket-y', `${(mobile ? 26 : 4) * progress}px`);
-    lowerDirectionTicket.style.setProperty('--ticket-angle', `${(mobile ? -2 : .45) * progress}deg`);
+    lowerDirectionTicket.style.setProperty('--ticket-x', `${(mobile ? -4 : 42) * progress}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-y', `${(mobile ? 26 : 12) * progress}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-angle', `${(mobile ? -2 : 1.5) * progress}deg`);
     lowerDirectionTicket.style.setProperty('--ticket-shadow', `${5 * progress}px ${10 * progress}px ${14 * progress}px rgba(32,47,66,${.16 * progress})`);
   }
   function scheduleTicketPosition() {

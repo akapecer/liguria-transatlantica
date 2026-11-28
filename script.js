@@ -578,7 +578,7 @@ if ('ResizeObserver' in window && directionPanels.length) {
 }
 
 // Applica gli stessi incavi della navbar ai pulsanti, senza ritagliare foto o carte.
-const actionTickets = Array.from(document.querySelectorAll('.menu-toggle,.hero-play,.round-link,.page-ticket-link,.boarding-download,.boarding-email,.back-top,.deal-label,.gallery-toggle,.timeline-tab,.play-icon'));
+const actionTickets = Array.from(document.querySelectorAll('.menu-toggle,.hero-play,.round-link,.page-ticket-link,.boarding-download,.boarding-email,.back-top,.deal-label,.gallery-toggle,.play-icon'));
 function fitActionTicket(element) {
   if (getComputedStyle(element).position === 'static') element.style.position = 'relative';
   element.classList.add('action-ticket');

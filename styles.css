@@ -1504,8 +1504,3 @@ button, button::before, button::after,
 .action-ticket::before { content: none !important; }
 .action-ticket::after { content: '' !important; display: block; position: absolute; inset: 0 !important; width: 100% !important; height: 100% !important; border: 0 !important; border-radius: 0 !important; background: currentColor !important; -webkit-mask: var(--action-outline) 0 0 / 100% 100% no-repeat; mask: var(--action-outline) 0 0 / 100% 100% no-repeat; pointer-events: none; transform: none; }
 .action-ticket:focus-visible { outline-offset: -4px; }
-.timeline-controls { gap: 12px; }
-.timeline-controls::before,.timeline-controls::after { display: none; }
-.timeline-tab.action-ticket { min-height: 48px; justify-content: center; padding: 12px 17px; background: var(--navy); color: var(--cream); }
-.timeline-tab.action-ticket[aria-selected="true"],.timeline-tab.action-ticket:hover { background: var(--coral); color: var(--navy); }
-@media(max-width:720px) { .timeline-controls { gap: 6px; } .timeline-tab.action-ticket { padding: 12px 7px; } }

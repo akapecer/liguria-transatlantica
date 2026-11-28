@@ -576,3 +576,22 @@ if ('ResizeObserver' in window && directionPanels.length) {
   const directionProfileObserver = new ResizeObserver(entries => entries.forEach(entry => fitDirectionProfile(entry.target)));
   directionPanels.forEach(panel => directionProfileObserver.observe(panel));
 }
+
+// Applica gli stessi incavi della navbar ai pulsanti, senza ritagliare foto o carte.
+const actionTickets = Array.from(document.querySelectorAll('.menu-toggle,.hero-play,.round-link,.page-ticket-link,.boarding-download,.boarding-email,.back-top,.deal-label,.gallery-toggle,.timeline-tab,.play-icon'));
+function fitActionTicket(element) {
+  if (getComputedStyle(element).position === 'static') element.style.position = 'relative';
+  element.classList.add('action-ticket');
+  const width = element.offsetWidth, height = element.offsetHeight;
+  if (!width || !height) return;
+  const radius = Math.min(7, height * .16, width * .12);
+  const top = height / 2 - radius, bottom = height / 2 + radius;
+  const outline = 'M1 1H' + (width-1) + 'V' + top + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width-1) + ' ' + bottom + 'V' + (height-1) + 'H1V' + bottom + 'A' + radius + ' ' + radius + ' 0 0 0 1 ' + top + 'Z';
+  function svg(fill, stroke) { return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '"><path d="' + outline + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/></svg>') + '")'; }
+  element.style.setProperty('--ticket-profile', svg('black','none'));
+  element.style.setProperty('--action-outline', svg('none','black'));
+}
+if ('ResizeObserver' in window) {
+  const actionTicketObserver = new ResizeObserver(entries => entries.forEach(entry => fitActionTicket(entry.target)));
+  actionTickets.forEach(element => { fitActionTicket(element); actionTicketObserver.observe(element); });
+} else { actionTickets.forEach(fitActionTicket); }

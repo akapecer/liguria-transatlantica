@@ -1,4 +1,4 @@
-﻿const menuToggle = document.querySelector('.menu-toggle');
+const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 function closeMenu() {
   nav.classList.remove('open');
@@ -407,9 +407,15 @@ if (festivalGallery) {
   const stage = festivalGallery.querySelector('.gallery-stage');
   let current = 0, requested = 0, requestId = 0, timer = null;
   let userPaused = motion.matches, inView = false, dealing = false;
+  let postcardOrder = slides.map((_, i) => i);
+  function rotatePostcards(next) {
+    postcardOrder = [next, ...postcardOrder.filter(i => i !== next && i !== current), current];
+    current = next;
+    arrangePostcards();
+  }
   function arrangePostcards() {
     slides.forEach((slide, i) => {
-      const depth = (i - current + slides.length) % slides.length;
+      const depth = postcardOrder.indexOf(i);
       slide.hidden = false;
       slide.setAttribute("aria-hidden", String(depth !== 0));
       slide.classList.toggle("is-active", depth === 0);
@@ -441,18 +447,20 @@ if (festivalGallery) {
     const direction = index > current ? 1 : -1;
     const outgoing = slides[current], incoming = slides[next];
     if (!motion.matches) {
-      outgoing.style.zIndex = '10'; incoming.style.zIndex = '9';
-      const distance = stage.clientWidth * .85;
-      const oldTransform = outgoing.style.transform;
-      const animations = [
-        outgoing.animate([{transform:oldTransform,opacity:1},{transform:'translate(' + (-direction * distance) + 'px,-30px) rotate(' + (-direction * 12) + 'deg)',opacity:0}], {duration:680,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}),
-        incoming.animate([{transform:'translate(' + (direction * distance) + 'px,15px) rotate(' + (direction * 9) + 'deg)',opacity:0},{transform:'translate(0,0) rotate(-1.1deg)',opacity:1}], {duration:680,easing:'cubic-bezier(.22,.7,.25,1)',fill:'forwards'})
-      ];
-      await Promise.all(animations.map(animation => animation.finished.catch(() => {})));
-      animations.forEach(animation => animation.cancel());
+      outgoing.style.zIndex = '10';
+      incoming.style.zIndex = '9';
+      const distance = stage.clientWidth * 1.12;
+      const departure = 'translate(' + (-direction * distance) + 'px,-24px) rotate(' + (-direction * 10) + 'deg)';
+      const exit = outgoing.animate([{transform:outgoing.style.transform},{transform:departure}], {duration:440,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
+      await exit.finished.catch(() => {});
+      rotatePostcards(next);
+      exit.cancel();
+      const settle = outgoing.animate([{transform:departure},{transform:outgoing.style.transform}], {duration:360,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'});
+      await settle.finished.catch(() => {});
+      settle.cancel();
+    } else {
+      rotatePostcards(next);
     }
-    current = next;
-    arrangePostcards();
     dealing = false;
     festivalGallery.querySelector('.gallery-caption').textContent = slides[next].dataset.caption;
     festivalGallery.querySelector('.gallery-position').textContent = `${next + 1} / ${slides.length}`;

@@ -430,7 +430,7 @@ if (festivalGallery) {
     const paused = userPaused;
     toggle.textContent = paused ? 'Riprendi' : 'Pausa';
     toggle.setAttribute('aria-label', paused ? 'Avvia lo scorrimento automatico' : 'Metti in pausa lo scorrimento automatico');
-    if (!paused && inView && !document.hidden) timer = setTimeout(() => showSlide(current + 1, false), 6500);
+    if (!paused && inView && !document.hidden) timer = setTimeout(() => showSlide(current + 1, false), 3500);
   }
   async function showSlide(index, manual = true) {
     clearTimeout(timer);

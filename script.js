@@ -358,13 +358,15 @@ if (lowerDirectionTicket) {
       // Misura la cucitura nel layout originale, senza includere la rotazione.
       const seamY = ticketContainer.getBoundingClientRect().top + lowerDirectionTicket.offsetTop;
       const start = window.innerHeight * (mobile ? .82 : .45);
-      const distance = window.innerHeight * (mobile ? .5 : .55);
+      const distance = mobile ? window.innerHeight * .5 : ticketContainer.offsetHeight - lowerDirectionTicket.offsetTop + window.innerHeight * .05;
       const fraction = Math.max(0, Math.min(1, (start - seamY) / distance));
       progress = fraction * fraction * (3 - 2 * fraction);
     }
-    lowerDirectionTicket.style.setProperty('--ticket-x', `${(mobile ? -4 : 42) * progress}px`);
-    lowerDirectionTicket.style.setProperty('--ticket-y', `${(mobile ? 26 : 12) * progress}px`);
-    lowerDirectionTicket.style.setProperty('--ticket-angle', `${(mobile ? -2 : 1.5) * progress}deg`);
+    const departure = mobile ? 0 : Math.pow(progress, 2.2);
+    const desktopTravel = Math.max(42, window.innerWidth - (ticketContainer.getBoundingClientRect().left + lowerDirectionTicket.offsetLeft) - lowerDirectionTicket.offsetWidth * .08);
+    lowerDirectionTicket.style.setProperty('--ticket-x', `${mobile ? -4 * progress : 42 * progress + (desktopTravel - 42) * departure}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-y', `${mobile ? 26 * progress : 12 * progress + 18 * departure}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-angle', `${mobile ? -2 * progress : 1.5 * progress + 4 * departure}deg`);
     lowerDirectionTicket.style.setProperty('--ticket-shadow', `${5 * progress}px ${10 * progress}px ${14 * progress}px rgba(32,47,66,${.16 * progress})`);
   }
   function scheduleTicketPosition() {

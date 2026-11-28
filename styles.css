@@ -1460,3 +1460,8 @@ html { scroll-padding-top: 115px; }
 
 .gallery-toggle { background: transparent; border-color: #202f4238; color: #202f428c; transition: color .2s, border-color .2s, background .2s; }
 .gallery-toggle:hover,.gallery-toggle:focus-visible { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+
+.home-projects { background: var(--navy); color: var(--cream); }
+.home-projects h2 em { color: var(--coral); }
+.home-projects .project-preview { color: var(--navy); box-shadow: 6px 8px 0 #0003; }
+.home-projects > .page-ticket-link::before,.home-projects > .page-ticket-link::after { background: var(--navy); }

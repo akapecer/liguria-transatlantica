@@ -168,10 +168,10 @@ document.querySelectorAll('.film-play').forEach(link => {
 });
 document.querySelectorAll('.timeline .year').forEach(panel => {
   const year = panel.querySelector('b').textContent;
-  if (!document.getElementById(`film-${year}`)) return;
+  if (!document.getElementById(`film-${year}`) && !["2022", "2023", "2024", "2025"].includes(year)) return;
   const link = document.createElement('a');
   link.className = 'timeline-film-link';
-  link.href = `#film-${year}`;
+  link.href = document.getElementById(`film-${year}`) ? `#film-${year}` : `festival.html#film-${year}`;
   link.textContent = `Guarda l’aftermovie ${year}`;
   (panel.querySelector('.journey-copy') || panel).append(link);
 });
@@ -216,8 +216,8 @@ if (heroVideo) {
   syncHeroPlayback();
 }
 // Evidenzia la sezione corrente durante lo scorrimento, nell'ordine reale della pagina.
-const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
-const navigationTargets = sectionLinks.map(link => ({link, section: document.querySelector(link.getAttribute('href'))})).filter(item => item.section);
+const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"], a[data-section]'));
+const navigationTargets = sectionLinks.map(link => ({link, section: document.querySelector(link.dataset.section ? `#${link.dataset.section}` : link.getAttribute('href'))})).filter(item => item.section);
 let navigationFramePending = false;
 function updateCurrentSection() {
   navigationFramePending = false;
@@ -390,4 +390,10 @@ if (dossierTicket) {
     dossierTicket.classList.add('is-detached');
     // Il comportamento nativo del link continua ad avviare il download del PDF.
   });
+}
+
+
+// Conserva i vecchi collegamenti diretti agli aftermovie della home.
+if (/^#(?:aftermovie|film-202[2-5])$/.test(window.location.hash) && /(?:\/|\/index\.html)$/.test(window.location.pathname)) {
+  window.location.replace(`festival.html${window.location.hash}`);
 }

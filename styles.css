@@ -1149,3 +1149,20 @@ html { scroll-padding-top: 115px; }
  .territory .postcard-details { margin-inline: 8px; }
 }
 
+
+/* Il tagliando del dossier si separa dopo il clic, senza interrompere il download. */
+.boarding-pass { border: 0; background: transparent; box-shadow: none; }
+.boarding-main { background: var(--cream); border: 1px solid var(--navy); border-right: 0; border-top: 6px solid var(--coral); }
+.boarding-actions { background: var(--cream); border: 1px solid var(--navy); border-left: 1px dashed var(--navy); border-top: 6px solid var(--coral); transform-origin: left top; transition: transform 850ms cubic-bezier(.2,.75,.25,1), box-shadow 850ms; }
+.boarding-pass.is-detached .boarding-main { border-right: 1px dashed var(--navy); }
+.boarding-pass.is-detached .boarding-actions { transform: translate(16px, 8px) rotate(1.2deg); box-shadow: 5px 10px 16px #202f4226; }
+@media(max-width:720px) {
+  .boarding-main { border-right: 1px solid var(--navy); border-bottom: 0; }
+  .boarding-actions { border-left: 1px solid var(--navy); border-top: 1px dashed var(--navy); }
+  .boarding-pass.is-detached .boarding-main { border-right: 1px solid var(--navy); border-bottom: 1px dashed var(--navy); }
+  .boarding-pass.is-detached .boarding-actions { transform: translate(0, 18px) rotate(-1.2deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .boarding-actions { transition: none; }
+  .boarding-pass.is-detached .boarding-actions { transform: none; box-shadow: none; }
+}

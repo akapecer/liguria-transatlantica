@@ -382,3 +382,12 @@ if ('IntersectionObserver' in window) {
 } else {
   mobileFormatSymbols.forEach(symbol => symbol.classList.add('is-mobile-visible'));
 }
+
+const dossierTicket = document.querySelector('.boarding-pass');
+if (dossierTicket) {
+  dossierTicket.querySelector('.boarding-download').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    dossierTicket.classList.add('is-detached');
+    // Il comportamento nativo del link continua ad avviare il download del PDF.
+  });
+}

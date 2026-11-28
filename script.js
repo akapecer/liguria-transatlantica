@@ -357,16 +357,16 @@ if (lowerDirectionTicket) {
     if (!ticketMotion.matches) {
       // Misura la cucitura nel layout originale, senza includere la rotazione.
       const seamY = ticketContainer.getBoundingClientRect().top + lowerDirectionTicket.offsetTop;
-      const start = window.innerHeight * (mobile ? .82 : .45);
+      const start = window.innerHeight * (mobile ? .55 : .45);
       const distance = mobile ? window.innerHeight * .5 : ticketContainer.offsetHeight - lowerDirectionTicket.offsetTop + window.innerHeight * .05;
       const fraction = Math.max(0, Math.min(1, (start - seamY) / distance));
       progress = fraction * fraction * (3 - 2 * fraction);
     }
     const departure = mobile ? 0 : Math.pow(progress, 2.2);
     const desktopTravel = Math.max(42, window.innerWidth - (ticketContainer.getBoundingClientRect().left + lowerDirectionTicket.offsetLeft) - lowerDirectionTicket.offsetWidth * .08);
-    lowerDirectionTicket.style.setProperty('--ticket-x', `${mobile ? -4 * progress : 42 * progress + (desktopTravel - 42) * departure}px`);
-    lowerDirectionTicket.style.setProperty('--ticket-y', `${mobile ? 26 * progress : 12 * progress + 18 * departure}px`);
-    lowerDirectionTicket.style.setProperty('--ticket-angle', `${mobile ? -2 * progress : 1.5 * progress + 4 * departure}deg`);
+    lowerDirectionTicket.style.setProperty('--ticket-x', `${mobile ? -8 * progress : 42 * progress + (desktopTravel - 42) * departure}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-y', `${mobile ? 110 * progress : 12 * progress + 18 * departure}px`);
+    lowerDirectionTicket.style.setProperty('--ticket-angle', `${mobile ? -4 * progress : 1.5 * progress + 4 * departure}deg`);
     lowerDirectionTicket.style.setProperty('--ticket-shadow', `${5 * progress}px ${10 * progress}px ${14 * progress}px rgba(32,47,66,${.16 * progress})`);
   }
   function scheduleTicketPosition() {
@@ -559,7 +559,7 @@ function fitDirectionProfile(panel) {
   const width = panel.offsetWidth, height = panel.offsetHeight;
   if (!width || !height) return;
   const vertical = window.matchMedia('(max-width:720px)').matches;
-  const radius = vertical ? 20 : 58;
+  const radius = vertical ? 56 : 58;
   const top = height / 2 - radius, bottom = height / 2 + radius;
   const outline = vertical
     ? 'M1 1H' + (width/2-radius) + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width/2+radius) + ' 1H' + (width-1) + 'V' + (height-1) + 'H' + (width/2+radius) + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width/2-radius) + ' ' + (height-1) + 'H1Z'
@@ -570,7 +570,7 @@ function fitDirectionProfile(panel) {
   panel.style.setProperty('--direction-profile', svg('black','none'));
   panel.style.setProperty('--direction-outline', svg('none','#202f42'));
   const first = directionPanels[0];
-  first.parentElement.style.setProperty('--direction-seam-y', (first.offsetTop + first.offsetHeight + 30) + 'px');
+  first.parentElement.style.setProperty('--direction-seam-y', (first.offsetTop + first.offsetHeight + (parseFloat(getComputedStyle(first.parentElement).rowGap) || 0) / 2) + 'px');
 }
 if ('ResizeObserver' in window && directionPanels.length) {
   const directionProfileObserver = new ResizeObserver(entries => entries.forEach(entry => fitDirectionProfile(entry.target)));

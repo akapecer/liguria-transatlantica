@@ -1482,3 +1482,10 @@ html { scroll-padding-top: 115px; }
 }
 
 @media(min-width:721px) { .directions { column-gap: 0; } }
+
+@media(max-width:720px) {
+ .directions { padding: 26px 3% 65px; row-gap: 0; }
+ .directions .direction { padding: 76px 27px 78px; }
+ .directions .direction-symbol { width: 100px; font-size: 12px; line-height: 1.5; }
+ .directions .direction-symbol br { display: initial; }
+}

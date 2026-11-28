@@ -397,3 +397,92 @@ if (dossierTicket) {
 if (/^#(?:aftermovie|film-202[2-5])$/.test(window.location.hash) && /(?:\/|\/index\.html)$/.test(window.location.pathname)) {
   window.location.replace(`festival.html${window.location.hash}`);
 }
+
+// Galleria Festival: avanzamento automatico, comandi laterali, tastiera e swipe.
+const festivalGallery = document.querySelector('.festival-gallery');
+if (festivalGallery) {
+  const slides = Array.from(festivalGallery.querySelectorAll('.gallery-slide'));
+  const toggle = festivalGallery.querySelector('.gallery-toggle');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = festivalGallery.querySelector('.gallery-stage');
+  let current = 0, requested = 0, requestId = 0, timer = null;
+  let userPaused = motion.matches, inView = false;
+  function scheduleGallery() {
+    clearTimeout(timer);
+    const paused = userPaused;
+    toggle.textContent = paused ? 'Riprendi' : 'Pausa';
+    toggle.setAttribute('aria-label', paused ? 'Avvia lo scorrimento automatico' : 'Metti in pausa lo scorrimento automatico');
+    if (!paused && inView && !document.hidden) timer = setTimeout(() => showSlide(current + 1, false), 6500);
+  }
+  async function showSlide(index, manual = true) {
+    clearTimeout(timer);
+    if (manual) userPaused = true;
+    requested = (index + slides.length) % slides.length;
+    const next = requested, token = ++requestId;
+    const image = slides[next].querySelector('img');
+    image.loading = 'eager';
+    try { await image.decode(); } catch { scheduleGallery(); return; }
+    if (token !== requestId) return;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== next;
+      slide.classList.toggle('is-active', i === next);
+    });
+    current = next;
+    festivalGallery.querySelector('.gallery-caption').textContent = slides[next].dataset.caption;
+    festivalGallery.querySelector('.gallery-position').textContent = `${next + 1} / ${slides.length}`;
+    if (manual) festivalGallery.querySelector('.gallery-announcement').textContent = `Foto ${next + 1} di ${slides.length}. ${slides[next].dataset.caption}`;
+    scheduleGallery();
+  }
+  festivalGallery.querySelector('.gallery-prev').addEventListener('click', () => showSlide(requested - 1));
+  festivalGallery.querySelector('.gallery-next').addEventListener('click', () => showSlide(requested + 1));
+  toggle.addEventListener('click', () => { userPaused = !userPaused; scheduleGallery(); });
+  festivalGallery.addEventListener('focusin', event => {
+    if (event.target !== toggle) { userPaused = true; scheduleGallery(); }
+  });
+  document.addEventListener('keydown', event => {
+    if (!inView || event.altKey || event.metaKey || event.ctrlKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    const focused = document.activeElement;
+    if (focused !== document.body && !festivalGallery.contains(focused)) return;
+    if (focused && /INPUT|TEXTAREA|SELECT/.test(focused.tagName)) return;
+    event.preventDefault();
+    showSlide(requested + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  let startPoint = null;
+  stage.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    startPoint = {x:event.clientX, y:event.clientY};
+  });
+  stage.addEventListener('pointerup', event => {
+    if (!startPoint) return;
+    const x = event.clientX - startPoint.x, y = event.clientY - startPoint.y;
+    startPoint = null;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) showSlide(requested + (x < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => { startPoint = null; });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => { inView = entries[0].isIntersecting; scheduleGallery(); }, {threshold:.2});
+    observer.observe(festivalGallery);
+  } else { inView = true; }
+  document.addEventListener('visibilitychange', scheduleGallery);
+  motion.addEventListener('change', () => { if (motion.matches) userPaused = true; scheduleGallery(); });
+  scheduleGallery();
+}
+
+
+// Mantiene circolari gli incavi del biglietto anche quando i link cambiano larghezza.
+function fitNavigationTicket(link) {
+  const {width, height} = link.getBoundingClientRect();
+  if (!width || !height) return;
+  const radius = 7, top = height / 2 - radius, bottom = height / 2 + radius;
+  const outline = `M1 1H${width-1}V${top}A${radius} ${radius} 0 0 0 ${width-1} ${bottom}V${height-1}H1V${bottom}A${radius} ${radius} 0 0 0 1 ${top}Z`;
+  function shape(fill, stroke) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><path d="${outline}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
+  link.style.setProperty('--ticket-profile', shape('black', 'none'));
+  link.style.setProperty('--ticket-border', shape('none', '#202f42'));
+}
+if ('ResizeObserver' in window) {
+  const ticketSizeObserver = new ResizeObserver(entries => entries.forEach(entry => fitNavigationTicket(entry.target)));
+  nav.querySelectorAll('a').forEach(link => ticketSizeObserver.observe(link));
+}

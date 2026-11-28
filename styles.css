@@ -1356,3 +1356,77 @@ html { scroll-padding-top: 115px; }
  .inner-page .collab-grid article { padding: 24px; }
 }
 
+
+/* Navbar: il profilo del biglietto con incavi laterali dell'identità Transatlantica. */
+.nav { gap: 7px; border: 0; background: transparent; }
+.nav a, .nav .nav-cta {
+  --nav-ticket-fill: var(--cream);
+  position: relative; isolation: isolate; border: 0; border-radius: 0;
+  padding: 17px 20px; min-height: 52px;
+  background: transparent; box-shadow: none;
+  color: var(--navy); text-align: center;
+}
+.nav a + a { border-left: 0; }
+.nav a::before {
+  content: ''; position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; border-radius: 0; pointer-events: none; z-index: -2;
+  background: var(--nav-ticket-fill);
+  -webkit-mask: url('assets/brand/biglietto-nav-mask.svg') center / 100% 100% no-repeat;
+  mask: url('assets/brand/biglietto-nav-mask.svg') center / 100% 100% no-repeat;
+}
+.nav a::after {
+  content: ''; position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; border-radius: 0; pointer-events: none; z-index: -1;
+  background: url('assets/brand/biglietto-nav.svg') center / 100% 100% no-repeat;
+}
+.nav a:hover { --nav-ticket-fill: var(--coral); background: transparent; color: var(--navy); }
+.nav .nav-cta { --nav-ticket-fill: var(--navy); color: var(--cream); border: 0; background: transparent; }
+.nav .nav-cta:hover { --nav-ticket-fill: var(--coral); color: var(--navy); background: transparent; }
+.nav a[aria-current="page"],.nav a[aria-current="location"] { --nav-ticket-fill: var(--coral); background: transparent; color: var(--navy); box-shadow: none; }
+@media(min-width:981px) and (max-width:1150px) { .nav { gap: 5px; }.nav a,.nav .nav-cta { padding: 17px 15px; } }
+@media(max-width:980px) {
+ .nav { gap: 10px; background: var(--cream); border-bottom: 1px solid var(--navy); }
+ .nav a,.nav .nav-cta { padding: 18px 24px; border: 0; min-height: 56px; text-align: left; }
+ .nav a + a { border: 0; }
+ .nav a::after { inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; }
+}
+/* Galleria Festival: la mappa rimane a colori pieni, senza velature. */
+.festival-gallery { padding: 55px max(7%,calc((100vw - 1400px)/2)); background: var(--cream) url('assets/brand/mappa-genova-web.svg') center / cover no-repeat; border-bottom: 1px solid var(--navy); }
+.gallery-stage { position: relative; outline-offset: 6px; }
+.gallery-frame { padding: 13px; border: 1px solid var(--navy); background: var(--cream); box-shadow: 8px 10px 0 #202f422b; touch-action: pan-y; }
+.gallery-slide { margin: 0; width: 100%; }
+.gallery-slide[hidden] { display: none; }
+.gallery-slide > img { display: block; width: 100%; height: clamp(390px,44vw,630px); object-fit: cover; object-position: center 45%; }
+.gallery-slide:nth-child(4) > img { object-position: center 45%; }
+.gallery-side { position: absolute; top: calc(50% - 27px); width: 88px; min-height: 54px; padding: 12px 14px; background: var(--navy); color: var(--cream); border: 1px solid var(--cream); border-radius: 2px; font: 700 14px/1.2 'Red Hat Display',sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--coral); }
+.gallery-side:hover { background: var(--coral); color: var(--navy); }
+.gallery-prev { left: -44px; }.gallery-next { right: -44px; }
+.gallery-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 20px; padding: 21px 25px; background: var(--cream); border: 1px solid var(--navy); border-top: 5px solid var(--coral); }
+.gallery-description .eyebrow { font-size: 12px; margin: 0 0 7px; }
+.gallery-caption { margin: 0; font-size: 16px; font-weight: 700; }
+.gallery-tools { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+.gallery-position { font-size: 14px; font-variant-numeric: tabular-nums; }
+.gallery-toggle { border: 1px solid var(--navy); border-radius: 2px; background: var(--cream); color: var(--navy); font: 700 14px 'Red Hat Display',sans-serif; padding: 10px 15px; cursor: pointer; }
+.gallery-toggle:hover { background: var(--navy); color: var(--cream); }
+@media(prefers-reduced-motion:no-preference) {
+ .gallery-slide.is-active { animation: gallery-appear 500ms ease both; }
+ @keyframes gallery-appear { from { opacity: .3; } to { opacity: 1; } }
+}
+@media(max-width:720px) {
+ .festival-gallery { padding: 30px 6%; background-position: center; }
+ .gallery-frame { padding: 8px; box-shadow: 5px 6px 0 #202f422b; }
+ .gallery-slide > img { height: clamp(350px,95vw,560px); }
+ .gallery-side { width: 64px; min-height: 46px; padding: 10px 7px; top: calc(50% - 23px); font-size: 14px; }
+ .gallery-prev { left: -13px; }.gallery-next { right: -13px; }
+ .gallery-toolbar { flex-direction: column; align-items: stretch; gap: 15px; padding: 19px; margin-top: 17px; }
+ .gallery-caption { font-size: 15px; }
+ .gallery-tools { justify-content: space-between; }
+}
+
+/* Il profilo incorporato funziona anche nell'anteprima locale file://. */
+.nav a::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%201H159V24A8%208%200%200%200%20159%2040V63H1V40A8%208%200%200%200%201%2024Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%201H159V24A8%208%200%200%200%20159%2040V63H1V40A8%208%200%200%200%201%2024Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E"); }
+
+.nav a::before { -webkit-mask-image: var(--ticket-profile); mask-image: var(--ticket-profile); }
+.nav a::after { background-image: var(--ticket-border, url('assets/brand/biglietto-nav.svg')); }
+
+.nav a::before { --ticket-default-profile: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%201H159V24A8%208%200%200%200%20159%2040V63H1V40A8%208%200%200%200%201%2024Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E"); -webkit-mask-image: var(--ticket-profile,var(--ticket-default-profile)); mask-image: var(--ticket-profile,var(--ticket-default-profile)); }

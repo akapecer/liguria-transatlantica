@@ -1,4 +1,4 @@
-const menuToggle = document.querySelector('.menu-toggle');
+﻿const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 function closeMenu() {
   nav.classList.remove('open');
@@ -467,7 +467,12 @@ if (festivalGallery) {
     if (manual) festivalGallery.querySelector('.gallery-announcement').textContent = `Foto ${next + 1} di ${slides.length}. ${slides[next].dataset.caption}`;
     scheduleGallery();
   }
-  let suppressSideClickUntil = 0;
+  let suppressSideClickUntil = 0, centerDirection = 1;
+  stage.addEventListener('click', event => {
+    if (event.target.closest('button') || Date.now() <= suppressSideClickUntil || dealing) return;
+    showSlide(requested + centerDirection);
+    centerDirection *= -1;
+  });
   festivalGallery.querySelector('.gallery-prev').addEventListener('click', () => { if (Date.now() > suppressSideClickUntil) showSlide(requested - 1); });
   festivalGallery.querySelector('.gallery-next').addEventListener('click', () => { if (Date.now() > suppressSideClickUntil) showSlide(requested + 1); });
   toggle.addEventListener('click', () => { userPaused = !userPaused; scheduleGallery(); });

@@ -1465,3 +1465,18 @@ html { scroll-padding-top: 115px; }
 .home-projects h2 em { color: var(--coral); }
 .home-projects .project-preview { color: var(--navy); box-shadow: 6px 8px 0 #0003; }
 .home-projects > .page-ticket-link::before,.home-projects > .page-ticket-link::after { background: var(--navy); }
+
+/* Le due rotte riprendono il profilo dei biglietti della navigazione. */
+.directions { padding: 36px 3% 52px; gap: 96px; background: var(--cream); }
+.directions .direction { position: relative; border: 0; border-radius: 0; padding: 60px 12% 48px; -webkit-mask: var(--direction-profile, url('assets/brand/biglietto-nav-mask.svg')) 0 0 / 100% 100% no-repeat; mask: var(--direction-profile, url('assets/brand/biglietto-nav-mask.svg')) 0 0 / 100% 100% no-repeat; }
+.directions .direction:first-child { background: var(--coral); border: 0; }
+.directions .direction:last-child { background: var(--navy); border: 0; }
+.directions .direction::before { content: ''; position: absolute; inset: 0; background: var(--direction-outline) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.directions .direction:last-child::after { display: none; }
+.directions .direction-symbol { display: grid; width: 90px; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; transform: translate(-50%,-50%); color: var(--navy); font-size: 13px; line-height: 1.5; pointer-events: none; }
+@media(max-width:720px) {
+ .directions { padding: 26px 6% 65px; gap: 60px; }
+ .directions .direction { padding: 34px 27px 30px; }
+ .directions .direction-symbol { top: var(--direction-seam-y,50%); width: 140px; font-size: 12px; }
+ .directions .direction-symbol br { display: none; }
+}

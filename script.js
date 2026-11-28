@@ -548,3 +548,24 @@ if ('ResizeObserver' in window) {
   const ticketSizeObserver = new ResizeObserver(entries => entries.forEach(entry => fitNavigationTicket(entry.target)));
   nav.querySelectorAll('a').forEach(link => ticketSizeObserver.observe(link));
 }
+
+// Incavi semicircolari della stessa famiglia della navbar, senza deformazioni.
+const directionPanels = Array.from(document.querySelectorAll('.directions .direction'));
+function fitDirectionProfile(panel) {
+  const width = panel.offsetWidth, height = panel.offsetHeight;
+  if (!width || !height) return;
+  const radius = width > 500 ? 32 : 20;
+  const top = height / 2 - radius, bottom = height / 2 + radius;
+  const outline = 'M1 1H' + (width-1) + 'V' + top + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width-1) + ' ' + bottom + 'V' + (height-1) + 'H1V' + bottom + 'A' + radius + ' ' + radius + ' 0 0 0 1 ' + top + 'Z';
+  function svg(fill, stroke) {
+    return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '"><path d="' + outline + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.3"/></svg>') + '")';
+  }
+  panel.style.setProperty('--direction-profile', svg('black','none'));
+  panel.style.setProperty('--direction-outline', svg('none','#202f42'));
+  const first = directionPanels[0];
+  first.parentElement.style.setProperty('--direction-seam-y', (first.offsetTop + first.offsetHeight + 30) + 'px');
+}
+if ('ResizeObserver' in window && directionPanels.length) {
+  const directionProfileObserver = new ResizeObserver(entries => entries.forEach(entry => fitDirectionProfile(entry.target)));
+  directionPanels.forEach(panel => directionProfileObserver.observe(panel));
+}

@@ -558,9 +558,12 @@ const directionPanels = Array.from(document.querySelectorAll('.directions .direc
 function fitDirectionProfile(panel) {
   const width = panel.offsetWidth, height = panel.offsetHeight;
   if (!width || !height) return;
-  const radius = window.matchMedia('(min-width:721px)').matches ? 58 : 20;
+  const vertical = window.matchMedia('(max-width:720px)').matches;
+  const radius = vertical ? 20 : 58;
   const top = height / 2 - radius, bottom = height / 2 + radius;
-  const outline = 'M1 1H' + (width-1) + 'V' + top + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width-1) + ' ' + bottom + 'V' + (height-1) + 'H1V' + bottom + 'A' + radius + ' ' + radius + ' 0 0 0 1 ' + top + 'Z';
+  const outline = vertical
+    ? 'M1 1H' + (width/2-radius) + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width/2+radius) + ' 1H' + (width-1) + 'V' + (height-1) + 'H' + (width/2+radius) + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width/2-radius) + ' ' + (height-1) + 'H1Z'
+    : 'M1 1H' + (width-1) + 'V' + top + 'A' + radius + ' ' + radius + ' 0 0 0 ' + (width-1) + ' ' + bottom + 'V' + (height-1) + 'H1V' + bottom + 'A' + radius + ' ' + radius + ' 0 0 0 1 ' + top + 'Z';
   function svg(fill, stroke) {
     return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '"><path d="' + outline + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.3"/></svg>') + '")';
   }

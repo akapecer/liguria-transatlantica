@@ -99,10 +99,10 @@ if (timeline) {
     panel.classList.remove('reveal');
     const journeyPhotos = [
       ['fronte_bossa.svg', 'Bossa Figgeu: la ricerca discografica da cui nasce il progetto'],
-      ['assets/photos/live-villa-bombrini-2023.jpg', 'Weekender 2023 a Villa Bombrini'],
-      ['assets/extracted/03_1f342738.jpeg', 'Festival sulla costa ligure'],
-      ['assets/photos/live-festival-2025.jpg', 'Il palco del Festival 2025'],
-      ['assets/extracted/17_05804f27.jpeg', 'La cultura abita gli spazi pubblici della città']
+      ['assets/photos/live-villa-bombrini-2023.webp', 'Weekender 2023 a Villa Bombrini'],
+      ['assets/extracted/03_1f342738.webp', 'Festival sulla costa ligure'],
+      ['assets/photos/live-festival-2025.webp', 'Il palco del Festival 2025'],
+      ['assets/extracted/17_05804f27.webp', 'La cultura abita gli spazi pubblici della città']
     ];
     const copy = document.createElement('div');
     copy.className = 'journey-copy';
@@ -186,8 +186,9 @@ if (heroVideo) {
   heroVideo.defaultMuted = true;
   heroVideo.muted = true;
   heroVideo.playsInline = true;
+  let heroInView = true;
   function startHeroVideo(explicit = false) {
-    if (document.hidden || (motionPreference.matches && !explicit)) return;
+    if (!heroInView || document.hidden || (motionPreference.matches && !explicit)) return;
     heroVideo.muted = true;
     const attempt = heroVideo.play();
     if (attempt) attempt.catch(error => {
@@ -195,7 +196,7 @@ if (heroVideo) {
     });
   }
   function syncHeroPlayback() {
-    if (motionPreference.matches || document.hidden) {
+    if (!heroInView || motionPreference.matches || document.hidden) {
       heroVideo.pause();
       playButton.hidden = true;
     } else {
@@ -206,6 +207,13 @@ if (heroVideo) {
   heroVideo.addEventListener('playing', () => { playButton.hidden = true; });
   heroVideo.addEventListener('loadeddata', () => startHeroVideo());
   heroVideo.addEventListener('canplay', () => startHeroVideo());
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(entries => {
+      heroInView = entries[0].isIntersecting;
+      syncHeroPlayback();
+    }, {threshold: 0});
+    heroObserver.observe(document.querySelector('.hero'));
+  }
   window.addEventListener('pageshow', syncHeroPlayback);
   motionPreference.addEventListener('change', syncHeroPlayback);
   document.addEventListener('visibilitychange', syncHeroPlayback);
@@ -294,7 +302,7 @@ if (photoHand) {
       // Carica la nuova mano prima di sostituire le immagini già visibili.
       await Promise.all(hands[next].map(async photo => {
         const image = new Image();
-        image.src = `assets/photos/${photo[0]}.jpg`;
+        image.src = `assets/photos/${photo[0]}.webp`;
         await image.decode();
       }));
       selectMoment(null);
@@ -303,7 +311,8 @@ if (photoHand) {
       cards.forEach((card, index) => {
         const [file, alt, caption] = hands[next][index];
         const image = card.querySelector('.photo-card-front img');
-        image.src = `assets/photos/${file}.jpg`;
+        image.removeAttribute("srcset");
+        image.src = `assets/photos/${file}.webp`;
         image.alt = alt;
         card.querySelector('.moment-caption').textContent = caption;
         card.querySelector('button').setAttribute('aria-label', `Metti in primo piano: ${caption}`);

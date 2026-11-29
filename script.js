@@ -259,20 +259,60 @@ if (photoHand) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hands = [
     [
-      ['riviera-sorrisi-2025','Sorrisi e incontri al festival sulla Riviera nel 2025','Incontri che diventano ricordi.'],
-      ['riviera-vinile-2025','Un disco in vinile sul giradischi al festival','La ricerca, sempre sul piatto.'],
-      ['riviera-dance-2025','Il pubblico balla al sole durante il festival','Il nostro posto al sole.'],
-      ['live-villa-bombrini-2023','Il pubblico di Villa Bombrini visto dalla console nel 2023','Una città che si incontra.'],
-      ['certosa-persone-2023','Sorrisi e musica al mercato di Certosa nel 2023','La musica abita il quartiere.']
+        [
+            "nu-genea",
+            "Nu Genea",
+            "Nu Genea"
+        ],
+        [
+            "moodymann",
+            "Moodymann",
+            "Moodymann"
+        ],
+        [
+            "seun-kuti",
+            "Seun Kuti & Egypt 80",
+            "Seun Kuti & Egypt 80"
+        ],
+        [
+            "cosmo",
+            "Cosmo",
+            "Cosmo"
+        ],
+        [
+            "modeselektor",
+            "Modeselektor",
+            "Modeselektor"
+        ]
     ],
     [
-      ['live-festival-2025','Un artista sul palco davanti al pubblico nel 2025','Le mani al cielo.'],
-      ['festival-notte-2023','Luci blu sul palco del Weekender 2023','Quando arriva la notte.'],
-      ['certosa-console-2023','La console tra i banchi del mercato a Certosa nel 2023','Nuovi suoni, luoghi quotidiani.'],
-      ['riviera-mare-2025','Un partecipante risale dal mare al festival nel 2025','Tra un bagno e un disco.'],
-      ['riviera-relax-2025','Una pausa sulle sdraio vicino al mare nel 2025','Il tempo di stare bene.']
+        [
+            "folamour",
+            "Folamour",
+            "Folamour"
+        ],
+        [
+            "venerus",
+            "Venerus",
+            "Venerus"
+        ],
+        [
+            "quantic",
+            "Quantic",
+            "Quantic"
+        ],
+        [
+            "nicky-siano",
+            "Nicky Siano",
+            "Nicky Siano"
+        ],
+        [
+            "mad-professor",
+            "Mad Professor",
+            "Mad Professor"
+        ]
     ]
-  ];
+];
   let currentHand = 0;
   let dealing = false;
   function selectMoment(selected) {
@@ -302,7 +342,7 @@ if (photoHand) {
       // Carica la nuova mano prima di sostituire le immagini già visibili.
       await Promise.all(hands[next].map(async photo => {
         const image = new Image();
-        image.src = `assets/photos/${photo[0]}.webp`;
+        image.src = `assets/artists/${photo[0]}.webp`;
         await image.decode();
       }));
       selectMoment(null);
@@ -312,7 +352,8 @@ if (photoHand) {
         const [file, alt, caption] = hands[next][index];
         const image = card.querySelector('.photo-card-front img');
         image.removeAttribute("srcset");
-        image.src = `assets/photos/${file}.webp`;
+        image.src = `assets/artists/${file}.webp`;
+        image.dataset.artist = file;
         image.alt = alt;
         card.querySelector('.moment-caption').textContent = caption;
         card.querySelector('button').setAttribute('aria-label', `Metti in primo piano: ${caption}`);

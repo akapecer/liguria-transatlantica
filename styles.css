@@ -1507,3 +1507,13 @@ button, button::before, button::after,
 
 /* Il perno coincide con il centro del mozzo, non con il riquadro dell'SVG. */
 .format-symbol[data-motion="propeller"] { transform-origin: 49.909686% 58.163301%; }
+
+.artist-photo-credits { grid-column: 1 / -1; font-size: 12px; line-height: 1.65; color: var(--navy); margin: 5px 0 0; max-width: 1100px; }
+.artist-photo-credits summary { cursor: pointer; width: fit-content; border-bottom: 1px solid currentColor; }
+.artist-photo-credits ul { padding-left: 18px; margin: 16px 0; }
+.artist-photo-credits a { text-decoration: underline; text-underline-offset: 3px; }
+.artist-photo-credits p { margin: 10px 0 0; }
+.photo-table .moment-card .photo-card-front img[data-artist="moodymann"] { object-position: 60% center; }
+.photo-table .moment-card .photo-card-front img[data-artist="cosmo"] { object-position: 54% center; }
+.photo-table .moment-card .photo-card-front img[data-artist="nicky-siano"] { object-position: 72% center; }
+@media(max-width:720px) { .artist-photo-credits { margin: 10px 6% 0; } }

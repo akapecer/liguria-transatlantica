@@ -1539,3 +1539,8 @@ button, button::before, button::after,
 .project-preview .project-art-heading > a.title-artwork:focus-visible { outline: 2px solid var(--coral); outline-offset: 6px; }
 
 .project-preview .project-art-heading { width: calc(100% - 65px); max-width: none; }
+
+.timeline .year h3.timeline-art-heading { width: min(100%,var(--title-width)); max-width: 100%; margin: 0; }
+@media(max-width:720px) { .timeline .year h3.timeline-art-heading { max-width: min(100%,270px); } }
+
+.timeline .year h3.timeline-art-heading { margin-bottom: 12px; }

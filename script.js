@@ -636,3 +636,10 @@ if ('ResizeObserver' in window) {
   const actionTicketObserver = new ResizeObserver(entries => entries.forEach(entry => fitActionTicket(entry.target)));
   actionTickets.forEach(element => { fitActionTicket(element); actionTicketObserver.observe(element); });
 } else { actionTickets.forEach(fitActionTicket); }
+
+// Un errore di caricamento del titolo non deve lasciare uno spazio vuoto.
+document.querySelectorAll('.title-artwork .title-art').forEach(image => {
+  function showTitleFallback() { image.closest('.title-artwork').classList.add('title-artwork--fallback'); }
+  image.addEventListener('error', showTitleFallback);
+  if (image.complete && image.naturalWidth === 0 && image.currentSrc) showTitleFallback();
+});

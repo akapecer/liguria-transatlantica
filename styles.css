@@ -1544,3 +1544,9 @@ button, button::before, button::after,
 @media(max-width:720px) { .timeline .year h3.timeline-art-heading { max-width: min(100%,270px); } }
 
 .timeline .year h3.timeline-art-heading { margin-bottom: 12px; }
+
+.title-artwork.title-artwork--fallback { font-family: 'Red Hat Display',Arial,sans-serif; font-size: clamp(30px,4vw,60px) !important; line-height: 1.1 !important; }
+.title-artwork--fallback picture { display: none; }
+.title-artwork--fallback .sr-only { position: static; display: inline; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; font: inherit; }
+.project-art-heading .title-artwork.title-artwork--fallback { font-size: 27px !important; }
+@media(max-width:720px) { .hero .title-artwork.title-artwork--fallback { font-size: 38px !important; } }

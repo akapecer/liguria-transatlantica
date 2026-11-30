@@ -1532,3 +1532,10 @@ button, button::before, button::after,
  .directions .direction h3.title-artwork { margin: 23px 0; }
  .territory .location-strip .destination b.title-artwork { max-width: 230px; }
 }
+
+.project-preview .project-art-heading { min-height: 0; margin-bottom: 20px; }
+.project-preview .project-art-heading > a.title-artwork { display: block; width: min(100%,var(--title-width,330px)); }
+.project-preview .project-art-heading > a.title-artwork:hover { opacity: .78; }
+.project-preview .project-art-heading > a.title-artwork:focus-visible { outline: 2px solid var(--coral); outline-offset: 6px; }
+
+.project-preview .project-art-heading { width: calc(100% - 65px); max-width: none; }

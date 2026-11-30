@@ -35,8 +35,13 @@ for (const page of config.pages) {
     creator: {'@id': orgId}, publisher: {'@id': orgId},
     spatialCoverage: config.organization.areaServed.map(place)
   };
+  const brand = {'@type': 'Brand', '@id': absolute('#brand'), name: config.siteName, url: base.href};
+  if (config.socialProfiles?.length) {
+    brand.sameAs = config.socialProfiles;
+    project.sameAs = config.socialProfiles;
+  }
   const graph = [organization,
-    {'@type': 'Brand', '@id': absolute('#brand'), name: config.siteName, url: base.href},
+    brand,
     project,
     {'@type': 'WebSite', '@id': websiteId, url: base.href, name: config.siteName,
       inLanguage: config.language, publisher: {'@id': orgId}, about: {'@id': projectId}},

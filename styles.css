@@ -1517,3 +1517,18 @@ button, button::before, button::after,
 .photo-table .moment-card .photo-card-front img[data-artist="cosmo"] { object-position: 54% center; }
 .photo-table .moment-card .photo-card-front img[data-artist="nicky-siano"] { object-position: 72% center; }
 @media(max-width:720px) { .artist-photo-credits { margin: 10px 6% 0; } }
+
+/* Titoli tracciati forniti nel foglio grafico, con testo accessibile nel DOM. */
+.title-artwork { width: min(100%, var(--title-width,620px)); max-width: 100%; line-height: 0 !important; font-size: 0 !important; letter-spacing: normal !important; }
+.title-artwork picture { display: block; width: 100%; }
+.title-artwork .title-art { display: block; width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+.directions .direction h3.title-artwork { margin: 26px 0; }
+.territory .location-strip .destination b.title-artwork { align-self: center; }
+.title-artwork .sr-only { font-size: 16px; line-height: 1; }
+@media(max-width:720px) {
+ .hero h1.title-artwork { width: min(100%,340px); }
+ .page-intro h1.title-artwork { width: min(100%,510px); }
+ .title-artwork { width: min(100%,var(--title-width,620px)); }
+ .directions .direction h3.title-artwork { margin: 23px 0; }
+ .territory .location-strip .destination b.title-artwork { max-width: 230px; }
+}

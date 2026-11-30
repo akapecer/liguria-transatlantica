@@ -1550,3 +1550,18 @@ button, button::before, button::after,
 .title-artwork--fallback .sr-only { position: static; display: inline; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; font: inherit; }
 .project-art-heading .title-artwork.title-artwork--fallback { font-size: 27px !important; }
 @media(max-width:720px) { .hero .title-artwork.title-artwork--fallback { font-size: 38px !important; } }
+
+/* Riferimenti editoriali leggibili e informazioni sul progetto. */
+.project-facts { margin: 28px 0 0; border-top: 1px solid var(--line); font-size: 14px; }
+.project-facts > div { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 15px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.project-facts dt { font-weight: 700; }.project-facts dd { margin: 0; }
+.project-facts a,.data-note a { text-decoration: underline; text-underline-offset: 3px; }
+.project-context { grid-column: 1; max-width: 760px; font-size: 14px; line-height: 1.65; margin: 22px 0 0; }
+.project-context a { text-decoration: underline; text-underline-offset: 3px; }
+.collaboration-answers { grid-column: 1 / -1; margin: 18px 0 10px; border-top: 1px solid var(--line); padding-top: 26px; }
+.collaboration-answers > h3 { margin: 0 0 20px; font: 700 24px/1.2 'Red Hat Display',Arial,sans-serif; }
+.collaboration-answers .project-details { margin-top: 0; }.collaboration-answers p { max-width: 850px; }
+.footer-links { flex-wrap: wrap; gap: 10px 18px; }
+@media(max-width:720px) { .project-facts > div { grid-template-columns: 90px minmax(0,1fr); gap: 12px; }.project-context { grid-column: 1 / -1; font-size: 13px; } }
+
+.error-header { padding: 32px 7%; border-top: 3px solid var(--coral); border-bottom: 1px solid var(--line); background: var(--cream); }.error-header img { width: min(320px,80vw); height: auto; }.error-page { min-height: 65vh; padding: 85px 7%; background: var(--cream); }.error-page h1 { font-family: "Red Hat Display",Arial,sans-serif; font-size: clamp(40px,7vw,85px); font-weight: 600; line-height: 1.05; max-width: 900px; margin: 0 0 30px; }.error-page > p { max-width: 600px; }.error-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }.error-ticket { padding: 16px 27px; background: var(--navy); color: var(--cream); font-weight: 700; -webkit-mask: url("assets/brand/biglietto-nav-mask.svg") center / 100% 100% no-repeat; mask: url("assets/brand/biglietto-nav-mask.svg") center / 100% 100% no-repeat; }.error-ticket:hover { background: var(--coral); color: var(--navy); }.error-ticket:focus-visible { outline-offset: -5px; }

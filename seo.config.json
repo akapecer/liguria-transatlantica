@@ -1,0 +1,102 @@
+{
+  "baseUrl": "https://liguriatransatlantica.it/",
+  "siteName": "Liguria Transatlantica",
+  "language": "it-IT",
+  "organization": {
+    "name": "Associazione Culturale Rua Madureira",
+    "email": "",
+    "sameAs": [],
+    "areaServed": [
+      "Genova",
+      "Liguria"
+    ]
+  },
+  "updated": "2026-11-30",
+  "pages": [
+    {
+      "file": "index.html",
+      "title": "Liguria Transatlantica | Musica e cultura in Liguria",
+      "description": "Liguria Transatlantica: festival, musica e progetti culturali a Genova, sulla Riviera e nell’entroterra ligure. Un progetto di Rua Madureira.",
+      "label": "Home",
+      "type": "WebPage",
+      "artwork": "hero",
+      "summary": "Festival, ricerca musicale e cultura di prossimità tra Genova, Riviera ed entroterra ligure."
+    },
+    {
+      "file": "progetti.html",
+      "title": "Progetti musicali a Genova e in Liguria | Transatlantica",
+      "description": "Festival & Weekender, Certosa / Bolezùmme, ERAORA e Riviera Transatlantica: quattro progetti musicali tra Genova, costa ed entroterra ligure.",
+      "label": "Progetti",
+      "type": "CollectionPage",
+      "artwork": "le-nostre-rotte",
+      "summary": "Quattro percorsi musicali per mettere in relazione persone, luoghi e comunità in Liguria."
+    },
+    {
+      "file": "festival.html",
+      "title": "Festival & Weekender a Genova e Andora | Transatlantica",
+      "description": "Il percorso Festival & Weekender di Liguria Transatlantica tra Genova e Andora, dal 2022 al 2025: concerti, DJ set, fotografie e aftermovie.",
+      "label": "Festival & Weekender",
+      "type": "WebPage",
+      "artwork": "festival-weekender",
+      "summary": "Concerti, DJ set e scene internazionali: il percorso 2022–2025 tra Genova e il mare di Andora.",
+      "period": "2022/2025",
+      "places": [
+        "Genova",
+        "Andora"
+      ]
+    },
+    {
+      "file": "certosa.html",
+      "title": "Certosa e Bolezùmme: musica a Genova | Transatlantica",
+      "description": "Certosa / Bolezùmme porta musica, vinile, street art e talk nel quartiere di Certosa a Genova. Scopri il percorso culturale 2022–2024.",
+      "label": "Certosa / Bolezùmme",
+      "type": "WebPage",
+      "artwork": "certosa",
+      "summary": "Musica, vinile, street art e socialità tra i banchi del mercato e la vita del quartiere di Certosa.",
+      "period": "2022/2024",
+      "places": [
+        "Certosa, Genova"
+      ]
+    },
+    {
+      "file": "eraora.html",
+      "title": "ERAORA: musica in Piazza Embriaci, Genova | Transatlantica",
+      "description": "ERAORA: la curatela musicale di Liguria Transatlantica per il 25 aprile 2026 in Piazza Embriaci a Genova, tra memoria e culture diasporiche.",
+      "label": "ERAORA",
+      "type": "WebPage",
+      "artwork": "eraora",
+      "summary": "Una curatela musicale per il 25 aprile 2026 in Piazza Embriaci a Genova: memoria e culture diasporiche.",
+      "period": "2026",
+      "places": [
+        "Piazza Embriaci, Genova"
+      ]
+    },
+    {
+      "file": "riviera.html",
+      "title": "Riviera Transatlantica: Varigotti e Calandre | Liguria",
+      "description": "Riviera Transatlantica 2025: musica e paesaggio tra Varigotti e le Calandre di Ventimiglia. Scopri il progetto, le fotografie e le relazioni locali.",
+      "label": "Riviera Transatlantica",
+      "type": "WebPage",
+      "artwork": "riviera-transatlantica",
+      "summary": "Musica e paesaggio tra Varigotti e le Calandre di Ventimiglia, insieme alle comunità e alle reti locali.",
+      "period": "2025",
+      "places": [
+        "Varigotti",
+        "Calandre, Ventimiglia"
+      ]
+    },
+    {
+      "file": "collaboriamo.html",
+      "title": "Collaborazioni culturali in Liguria | Transatlantica",
+      "description": "Sviluppa un progetto culturale con Liguria Transatlantica e Rua Madureira: spazi, programmazione musicale, sostegno e co-progettazione. Scarica il dossier.",
+      "label": "Collaboriamo",
+      "type": "WebPage",
+      "artwork": "costruiamo-cultura",
+      "summary": "Percorsi condivisi con amministrazioni, enti, fondazioni e comunità: dalla visione alla produzione."
+    }
+  ],
+  "verification": {
+    "google": "",
+    "bing": ""
+  }
+}

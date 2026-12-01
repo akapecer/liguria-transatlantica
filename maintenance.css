@@ -1,0 +1,19 @@
+@font-face{font-family:Red Hat Display;src:url('/assets/fonts/RedHatDisplay-Variable.ttf') format('truetype');font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--cream:#fff8e5;--navy:#202f42;--coral:#ff705b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--cream);color:var(--navy);font-family:Red Hat Display,Arial,sans-serif;display:flex;flex-direction:column;border-top:5px solid var(--coral)}
+header{padding:28px 5vw;border-bottom:1px solid #202f4226}
+header img{display:block;width:min(290px,65vw);height:auto}
+main{width:100%;margin:auto;text-align:center;padding:35px 20px 46px}
+.ship{margin:0 auto 20px;width:98px}
+.ship img{display:block;width:100%;height:auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;font-weight:650;margin:0 0 18px}
+h1{font-size:clamp(54px,8.5vw,116px);line-height:.96;letter-spacing:-.055em;font-weight:850;margin:0}
+h1 span{color:var(--coral)}
+.intro{font-size:clamp(16px,2vw,20px);line-height:1.55;margin:26px 0}
+main a{position:relative;display:inline-flex;gap:22px;align-items:center;padding:17px 30px;background:var(--navy);color:var(--cream);text-decoration:none;font-size:14px;font-weight:650;clip-path:polygon(0 0,100% 0,100% 35%,97% 40%,96% 50%,97% 60%,100% 65%,100% 100%,0 100%,0 65%,3% 60%,4% 50%,3% 40%,0 35%)}
+main a:hover{background:#bd4434}
+main a:focus-visible{outline:3px solid var(--coral);outline-offset:5px;clip-path:none}
+footer{padding:20px;text-align:center;border-top:1px solid #202f4226;font-size:10px;letter-spacing:.12em;line-height:1.6}
+footer span{padding:0 8px}
+@media(max-width:480px){header{padding:22px 24px}main{padding:32px 16px}.ship{width:80px}h1{font-size:clamp(48px,14vw,68px)}footer{font-size:9px}}

@@ -1,4 +1,8 @@
+# Content Signals: https://contentsignals.org/
+# Permit search indexing and use as a source in AI answers.
+# No additional preference is declared here for AI training.
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes
 
 Sitemap: https://liguriatransatlantica.it/sitemap.xml

@@ -2,6 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'seo.config.json'), 'utf8'));
+// Keep the public maintenance screen active when refreshing the full site's SEO.
+const inMaintenance = fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('/maintenance.css');
+const contentRoot = inMaintenance ? path.join(root, '_maintenance-originals') : root;
 const base = new URL(config.baseUrl);
 if (base.protocol !== 'https:' || !base.pathname.endsWith('/')) throw new Error('Serve un baseUrl HTTPS con slash finale.');
 const absolute = value => new URL(value, base).href;
@@ -108,15 +111,18 @@ for (const page of config.pages) {
     config.verification?.google ? `<meta name="google-site-verification" content="${escape(config.verification.google)}">` : '',
     config.verification?.bing ? `<meta name="msvalidate.01" content="${escape(config.verification.bing)}">` : ''
   ].filter(Boolean).join('\n  ');
-  const file = path.join(root, page.file);
+  const file = path.join(contentRoot, page.file);
   let html = fs.readFileSync(file, 'utf8');
   html = html.replace(/\s*<!-- SEO: generated[\s\S]*?<!-- \/SEO -->/g, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(page.title)}</title>`);
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escape(page.description)}">`);
+  html = html.replace(/\s*<link rel="icon"[^>]*href="\/?favicon\.ico"[^>]*>/g, '');
+  html = html.replace(/\s*<link rel="icon"[^>]*href="\/?assets\/icons\/icon-192\.png"[^>]*>/g, '');
+  html = html.replace('</head>', '  <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico">\n  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">\n</head>');
   html = html.replace('</head>', '  ' + metadata.replace('<!-- /SEO -->', (verification ? verification + '\n  ' : '') + '<!-- /SEO -->') + '\n</head>');
   fs.writeFileSync(file, html);
 }
 const urls = config.pages.map(page => `  <url><loc>${escape(canonical(page))}</loc><lastmod>${config.updated}</lastmod></url>`).join('\n');
 fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n');
-fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${absolute('sitemap.xml')}\n`);
+fs.writeFileSync(path.join(root, 'robots.txt'), `# Content Signals: https://contentsignals.org/\n# Permit search indexing and use as a source in AI answers.\n# No additional preference is declared here for AI training.\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n\nSitemap: ${absolute('sitemap.xml')}\n`);
 console.log(`Metadati e dati strutturati aggiornati: ${config.pages.length} pagine, dominio ${base.host}.`);

@@ -5,7 +5,8 @@ const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'seo.config.json'), 'utf8'));
 const titles = new Set(), descriptions = new Set(), urls = new Set();
 const report = [];
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const inMaintenance = fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('/maintenance.css');
+const read = file => fs.readFileSync(path.join(root, inMaintenance && (config.pages.some(page => page.file === file) || file === '404.html') ? '_maintenance-originals' : '', file), 'utf8');
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"');
 for (const page of config.pages) {
   const html = read(page.file);
